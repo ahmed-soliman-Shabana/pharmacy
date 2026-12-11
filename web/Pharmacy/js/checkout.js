@@ -121,7 +121,7 @@ async function loadStoreSettings() {
 
    
 const { data, error } = await client
-    .from(".from("public_store_settings")")
+    .from("public_store_settings")
     .select("*")
     .eq("id", 1)
     .maybeSingle();
