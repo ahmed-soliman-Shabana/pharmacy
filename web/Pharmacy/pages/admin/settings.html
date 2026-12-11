@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+
+    <title>إعدادات المتجر | صيدلية دكتورة رنا</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #087f5b;
+            --primary-dark: #066448;
+            --light: #e8f5ef;
+            --bg: #f6f8f7;
+            --text: #18352b;
+            --muted: #89968f;
+            --border: #e9eeeb;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Cairo", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Loading */
+
+        .loader {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .loader i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 270px;
+            background: var(--white);
+            border-left: 1px solid var(--border);
+            padding: 24px 17px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 7px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: var(--light);
+            padding: 4px;
+        }
+
+        .brand-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .brand h2 {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .nav-label {
+            color: #a1aaa5;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 25px 12px 11px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-link {
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 11px;
+            color: #738078;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--light);
+        }
+
+        .nav-link.active {
+            font-weight: 800;
+        }
+
+        /* Main */
+
+        .main {
+            margin-right: 270px;
+            padding: 32px;
+            max-width: 1550px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        h1 {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .dashboard-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .dashboard-link:hover {
+            background: var(--light);
+            border-color: #cce8da;
+        }
+
+        /* Panels */
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 22px rgba(24, 53, 43, .035);
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .panel-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            background: var(--light);
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .panel-title h2 {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .panel-title p {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* Fields */
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .field input {
+            width: 100%;
+            height: 46px;
+            padding: 0 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text);
+            background: white;
+            transition: .2s;
+        }
+
+        .field input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(8, 127, 91, .08);
+        }
+
+        .field input:read-only {
+            background: #f3f7f5;
+            color: #82918a;
+            cursor: not-allowed;
+        }
+
+        .hint {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px;
+            line-height: 1.8;
+        }
+
+        /* Switches */
+
+        .switch-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .switch-row {
+            min-height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .switch-row:last-child {
+            border-bottom: 0;
+        }
+
+        .switch-info strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .switch-info span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-track {
+            position: absolute;
+            inset: 0;
+            background: #d8dfdb;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .switch-track::before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: .2s;
+        }
+
+        .switch input:checked + .switch-track {
+            background: var(--primary);
+        }
+
+        .switch input:checked + .switch-track::before {
+            transform: translateX(-22px);
+        }
+
+        /* Buttons */
+
+        .save-area {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .save-button {
+            border: 0;
+            border-radius: 10px;
+            padding: 13px 23px;
+            color: white;
+            background: var(--primary);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .save-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .save-button:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .save-button i {
+            margin-left: 5px;
+        }
+
+        .status {
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        .status.success {
+            color: var(--primary);
+        }
+
+        .status.error {
+            color: #c0392b;
+        }
+
+        /* Notices */
+
+        .notice {
+            padding: 14px 16px;
+            border-radius: 11px;
+            background: #fff8e9;
+            color: #91651b;
+            font-size: 11px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            border: 1px solid #f5e8c9;
+        }
+
+        .account-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 30px 0;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 1024px) {
+            .sidebar {
+                width: 235px;
+            }
+
+            .main {
+                margin-right: 235px;
+                padding: 25px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                top: auto;
+                bottom: 0;
+                padding: 7px 8px;
+                border-left: 0;
+                border-top: 1px solid var(--border);
+                box-shadow: 0 -5px 20px rgba(24, 53, 43, .06);
+            }
+
+            .brand,
+            .nav-label {
+                display: none;
+            }
+
+            .sidebar-nav {
+                flex-direction: row;
+                justify-content: space-around;
+                gap: 4px;
+            }
+
+            .nav-link {
+                flex: 1;
+                flex-direction: column;
+                justify-content: center;
+                gap: 4px;
+                padding: 6px 2px;
+                font-size: 9px;
+                min-height: 51px;
+                border-radius: 9px;
+            }
+
+            .nav-link i {
+                font-size: 16px;
+                width: auto;
+            }
+
+            .main {
+                margin-right: 0;
+                padding: 22px 14px 100px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 13px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 19px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+                line-height: 1.8;
+            }
+
+            .dashboard-link {
+                min-height: 39px;
+                padding: 0 13px;
+            }
+
+            .panel {
+                padding: 17px;
+                border-radius: 13px;
+                margin-bottom: 15px;
+            }
+
+            .panel-title {
+                gap: 10px;
+                margin-bottom: 19px;
+            }
+
+            .panel-title h2 {
+                font-size: 14px;
+            }
+
+            .panel-title p {
+                font-size: 10px;
+                line-height: 1.7;
+            }
+
+            .panel-icon {
+                width: 39px;
+                height: 39px;
+                font-size: 15px;
+            }
+
+            .switch-row {
+                min-height: 68px;
+            }
+
+            .switch-info strong {
+                font-size: 11px;
+            }
+
+            .switch-info span {
+                font-size: 9px;
+                line-height: 1.7;
+            }
+
+            .save-area {
+                gap: 10px;
+            }
+
+            .save-button {
+                padding: 12px 17px;
+                font-size: 11px;
+            }
+
+            .notice {
+                font-size: 10px;
+                padding: 12px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .main {
+                padding-right: 11px;
+                padding-left: 11px;
+            }
+
+            .panel {
+                padding: 14px;
+            }
+
+            .nav-link {
+                font-size: 8px;
+            }
+
+            .save-button {
+                width: 100%;
+            }
+
+            .save-area {
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- تحميل الصفحة -->
+    <div id="pageLoader" class="loader">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <p>جاري التحقق من حساب المدير...</p>
+    </div>
+
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar" id="sidebar" hidden>
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="55" fill="#E8F5EF" />
+                    <path d="M79 15 A48 48 0 1 0 79 105" fill="none" stroke="#E52335" stroke-width="8" stroke-linecap="round" />
+                    <path d="M36 55 H84 L76 72 Q60 84 44 72 Z" fill="#087F5B" />
+                    <path d="M34 54 H86" fill="none" stroke="#066448" stroke-width="5" stroke-linecap="round" />
+                    <path d="M60 82 V94 M47 97 H73" fill="none" stroke="#087F5B" stroke-width="5" stroke-linecap="round" />
+                    <path d="M65 25 C82 24 88 37 78 47 C70 55 56 57 59 66 C62 75 78 77 73 88 C70 96 60 98 55 91" fill="none" stroke="#2879B8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M59 25 Q63 18 72 22 L79 28 Q70 33 61 31 Z" fill="#2879B8" />
+                    <circle cx="70" cy="25" r="1.7" fill="#FFFFFF" />
+                </svg>
+            </div>
+
+            <div>
+                <h2>صيدلية دكتورة رنا</h2>
+                <p>نظام إدارة الصيدلية</p>
+            </div>
+
+        </div>
+
+        <div class="nav-label">القائمة الرئيسية</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>الرئيسية</span>
+            </a>
+
+            <a href="products.html" class="nav-link">
+                <i class="fa-solid fa-box-open"></i>
+                <span>المنتجات</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>التصنيفات</span>
+            </a>
+
+            <a href="orders.html" class="nav-link">
+                <i class="fa-solid fa-receipt"></i>
+                <span>الطلبات</span>
+            </a>
+
+            <a href="settings.html" class="nav-link active">
+                <i class="fa-solid fa-gear"></i>
+                <span>الإعدادات</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- محتوى الصفحة -->
+    <main class="main" id="settingsContent" hidden>
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h1>إعدادات المتجر</h1>
+                <p class="subtitle">إدارة طرق الدفع ورسوم التوصيل وحساب المدير</p>
+            </div>
+
+            <a href="dashboard.html" class="dashboard-link">
+                <i class="fa-solid fa-arrow-right"></i>
+                لوحة التحكم
+            </a>
+
+        </header>
+
+        <div class="notice">
+            التغييرات التي تحفظها هنا ستُستخدم في صفحة الطلبات بعد ربط إعدادات المتجر بها.
+            تغيير الإعدادات لا يغيّر بيانات الطلبات القديمة.
+        </div>
+
+        <!-- إعدادات التوصيل -->
+        <section class="panel">
+
+            <div class="panel-title">
+                <div class="panel-icon">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+
+                <div>
+                    <h2>إعدادات التوصيل</h2>
+                    <p>حدد رسوم التوصيل التي تظهر للعملاء</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="deliveryFee">رسوم التوصيل بالجنيه المصري</label>
+                <input
+                    id="deliveryFee"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="مثلاً 25"
+                >
+                <span class="hint">يمكنك تعديل المبلغ في أي وقت.</span>
+            </div>
+
+            <div class="switch-row">
+                <div class="switch-info">
+                    <strong>التوصيل المجاني</strong>
+                    <span>عند التفعيل تصبح رسوم التوصيل صفرًا للعملاء.</span>
+                </div>
+
+                <label class="switch">
+                    <input id="freeDelivery" type="checkbox">
+                    <span class="switch-track"></span>
+                </label>
+            </div>
+
+        </section>
+
+        <!-- وسائل الدفع -->
+        <section class="panel">
+
+            <div class="panel-title">
+                <div class="panel-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <div>
+                    <h2>وسائل الدفع</h2>
+                    <p>تحكم في الوسائل التي يمكن للعميل اختيارها</p>
+                </div>
+            </div>
+
+            <div class="switch-list">
+
+                <div class="switch-row">
+                    <div class="switch-info">
+                        <strong>الدفع عند الاستلام</strong>
+                        <span>العميل يدفع عند استلام الطلب.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input id="cashEnabled" type="checkbox">
+                        <span class="switch-track"></span>
+                    </label>
+                </div>
+
+                <div class="switch-row">
+                    <div class="switch-info">
+                        <strong>Vodafone Cash</strong>
+                        <span>تشغيل أو إيقاف الدفع بهذه الوسيلة.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input id="vodafoneEnabled" type="checkbox">
+                        <span class="switch-track"></span>
+                    </label>
+                </div>
+
+                <div class="field" style="margin-top:18px">
+                    <label for="vodafonePhone">رقم محفظة Vodafone Cash</label>
+                    <input
+                        id="vodafonePhone"
+                        type="tel"
+                        inputmode="tel"
+                        placeholder="01xxxxxxxxx"
+                    >
+                </div>
+
+                <div class="switch-row">
+                    <div class="switch-info">
+                        <strong>InstaPay</strong>
+                        <span>تشغيل أو إيقاف الدفع بهذه الوسيلة.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input id="instapayEnabled" type="checkbox">
+                        <span class="switch-track"></span>
+                    </label>
+                </div>
+
+                <div class="field" style="margin-top:18px">
+                    <label for="instapayIdentifier">بيانات استقبال InstaPay</label>
+                    <input
+                        id="instapayIdentifier"
+                        type="text"
+                        placeholder="عنوان الدفع أو البيانات المعتمدة"
+                    >
+                    <span class="hint">
+                        اكتب عنوان الدفع الذي تريد عرضه للعميل، ولا تضع كلمة مرور أو رمزًا سريًا.
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- إعدادات حساب المدير -->
+        <section class="panel" id="adminAccountPanel">
+
+            <div class="panel-title">
+                <div class="panel-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <h2>إعدادات حساب المدير</h2>
+                    <p>إدارة البريد الإلكتروني وكلمة مرور حسابك</p>
+                </div>
+            </div>
+
+            <div class="notice">
+                البريد الإلكتروني الجديد لن يصبح معتمدًا إلا بعد إتمام
+                خطوات التأكيد التي يطلبها Supabase.
+            </div>
+
+            <div class="field">
+                <label for="currentAdminEmail">البريد الإلكتروني الحالي</label>
+                <input
+                    type="email"
+                    id="currentAdminEmail"
+                    readonly
+                    placeholder="جاري تحميل البريد الإلكتروني..."
+                >
+            </div>
+
+            <div class="field">
+                <label for="newAdminEmail">البريد الإلكتروني الجديد</label>
+                <input
+                    type="email"
+                    id="newAdminEmail"
+                    placeholder="أدخل البريد الجديد"
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="field">
+                <label for="emailCurrentPassword">كلمة المرور الحالية للتأكيد</label>
+                <input
+                    type="password"
+                    id="emailCurrentPassword"
+                    placeholder="أدخل كلمة المرور الحالية"
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <div class="save-area">
+                <button
+                    class="save-button"
+                    type="button"
+                    id="changeAdminEmailButton"
+                >
+                    <i class="fa-solid fa-envelope"></i>
+                    طلب تغيير البريد الإلكتروني
+                </button>
+
+                <span
+                    id="emailChangeStatus"
+                    class="status"
+                    role="status"
+                ></span>
+            </div>
+
+            <hr class="account-divider">
+
+            <!-- تغيير كلمة المرور -->
+            <div class="panel-title">
+                <div class="panel-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div>
+                    <h2>تغيير كلمة المرور</h2>
+                    <p>اختر كلمة مرور جديدة وآمنة</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="passwordCurrent">كلمة المرور الحالية</label>
+                <input
+                    type="password"
+                    id="passwordCurrent"
+                    placeholder="أدخل كلمة المرور الحالية"
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <div class="field">
+                <label for="newAdminPassword">كلمة المرور الجديدة</label>
+                <input
+                    type="password"
+                    id="newAdminPassword"
+                    placeholder="8 أحرف على الأقل"
+                    minlength="8"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="field">
+                <label for="confirmAdminPassword">تأكيد كلمة المرور الجديدة</label>
+                <input
+                    type="password"
+                    id="confirmAdminPassword"
+                    placeholder="أعد كتابة كلمة المرور الجديدة"
+                    minlength="8"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="save-area">
+                <button
+                    class="save-button"
+                    type="button"
+                    id="changeAdminPasswordButton"
+                >
+                    <i class="fa-solid fa-key"></i>
+                    تغيير كلمة المرور
+                </button>
+
+                <span
+                    id="passwordChangeStatus"
+                    class="status"
+                    role="status"
+                ></span>
+            </div>
+
+        </section>
+
+        <!-- حفظ إعدادات المتجر -->
+        <div class="save-area">
+
+            <button
+                class="save-button"
+                type="button"
+                id="saveSettings"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                حفظ الإعدادات
+            </button>
+
+            <span
+                id="saveStatus"
+                class="status"
+                role="status"
+            ></span>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/supabase.js"></script>
+    <script src="../../js/admin-settings.js"></script>
+
+</body>
+</html>

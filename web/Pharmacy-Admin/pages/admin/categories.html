@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+
+    <title>إدارة التصنيفات | صيدلية دكتورة رنا</title>
+
+    <link rel="stylesheet" href="../../css/admin.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #243247;
+        }
+
+        .categories-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        /* Page Header */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 25px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #718096;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border: 1px solid #dce8e2;
+            background: white;
+            color: #087f5b;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            background: #e8f5ef;
+            border-color: #087f5b;
+            transform: translateY(-1px);
+        }
+
+        .primary-btn {
+            border: none;
+            background: #168568;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .primary-btn:hover {
+            background: #106c54;
+        }
+
+        /* Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card,
+        .categories-card {
+            background: white;
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: 0 2px 12px #172b4d0b;
+        }
+
+        .stat-card span {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .stat-card h2 {
+            margin: 10px 0 0;
+            font-size: 27px;
+        }
+
+        .categories-card h2 {
+            margin: 0 0 20px;
+            font-size: 19px;
+        }
+
+        /* Toolbar */
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce3eb;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #168568;
+        }
+
+        /* Categories */
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .category-item {
+            border: 1px solid #e7edf2;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .category-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: #e8f5f0;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        .category-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .category-meta {
+            color: #8491a3;
+            font-size: 12px;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            border: 1px solid #dce3eb;
+            background: white;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .action-btn:hover {
+            background: #f2f6f8;
+        }
+
+        .subcategories {
+            margin: 15px 0 0 25px;
+            padding-right: 20px;
+            border-right: 2px solid #e5eee9;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subcategory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 12px;
+            background: #f8fafb;
+            border-radius: 8px;
+        }
+
+        /* Status */
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .status.active {
+            background: #e3f6ed;
+            color: #168568;
+        }
+
+        .status.inactive {
+            background: #fff0ed;
+            color: #c45142;
+        }
+
+        /* States */
+
+        .empty-state,
+        .loading-state {
+            padding: 35px 15px;
+            text-align: center;
+            color: #8491a3;
+        }
+
+        /* Messages */
+
+        .message {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            display: block;
+            background: #e3f6ed;
+            color: #168568;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0ed;
+            color: #c45142;
+        }
+
+        /* Modal */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            z-index: 1000;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 470px;
+            padding: 25px;
+            border-radius: 13px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+        }
+
+        .secondary-btn {
+            border: 1px solid #dce3eb;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+
+            .categories-page {
+                padding: 20px 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                align-items: stretch;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .header-actions a,
+            .header-actions button {
+                width: 100%;
+            }
+
+            .category-actions {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="categories-page">
+
+        <!-- Page Header -->
+
+        <header class="page-header">
+
+            <div>
+                <h1>إدارة التصنيفات</h1>
+                <p>إدارة أقسام ومنتجات صيدلية دكتورة رنا</p>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="dashboard.html" class="back-btn">
+                    <span>→</span>
+                    الرجوع للوحة التحكم
+                </a>
+
+                <button class="primary-btn" id="addCategoryBtn">
+                    + إضافة تصنيف جديد
+                </button>
+
+            </div>
+
+        </header>
+
+        <div id="pageMessage" class="message"></div>
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>إجمالي التصنيفات</span>
+                <h2 id="totalCategories">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>التصنيفات الرئيسية</span>
+                <h2 id="parentCategories">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>التصنيفات الفرعية</span>
+                <h2 id="childCategories">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Categories List -->
+
+        <section class="categories-card">
+
+            <h2>قائمة التصنيفات</h2>
+
+            <div class="toolbar">
+
+                <input
+                    type="search"
+                    id="categorySearch"
+                    placeholder="ابحث عن تصنيف..."
+                >
+
+                <select id="categoryFilter" style="max-width: 190px;">
+                    <option value="all">كل التصنيفات</option>
+                    <option value="active">النشطة فقط</option>
+                    <option value="inactive">المعطلة فقط</option>
+                </select>
+
+            </div>
+
+            <div id="categoriesList" class="category-list">
+
+                <div class="loading-state">
+                    جاري تحميل التصنيفات...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Add / Edit Category Modal -->
+
+    <div class="modal" id="categoryModal">
+
+        <div class="modal-content">
+
+            <h2 id="modalTitle">إضافة تصنيف جديد</h2>
+
+            <form id="categoryForm">
+
+                <input type="hidden" id="categoryId">
+
+                <div class="form-group">
+
+                    <label for="categoryName">اسم التصنيف</label>
+
+                    <input
+                        type="text"
+                        id="categoryName"
+                        placeholder="مثال: العناية بالبشرة"
+                        required
+                        maxlength="100"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="categoryParent">نوع التصنيف</label>
+
+                    <select id="categoryParent">
+                        <option value="">تصنيف رئيسي</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="categorySort">ترتيب العرض</label>
+
+                    <input
+                        type="number"
+                        id="categorySort"
+                        value="0"
+                        min="0"
+                    >
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="saveCategoryBtn"
+                    >
+                        حفظ التصنيف
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="closeCategoryModal"
+                    >
+                        إلغاء
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/supabase.js"></script>
+    <script src="../../js/admin-categories.js"></script>
+
+</body>
+</html>

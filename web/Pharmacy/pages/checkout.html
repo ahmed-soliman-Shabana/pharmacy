@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+    <meta name="description" content="أكمل طلبك من صيدلية دكتورة رنا بسهولة وأمان.">
+
+    <title>إتمام الطلب | صيدلية دكتورة رنا</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =====================================
+           CHECKOUT PAGE
+        ===================================== */
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8faf9;
+            color: #18352b;
+        }
+
+        .checkout-container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        /* PAGE HEADER */
+
+        .checkout-title {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .checkout-title h1 {
+            color: #087f5b;
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .checkout-title p {
+            color: #718078;
+            font-size: 15px;
+        }
+
+        /* LAYOUT */
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* CARDS */
+
+        .checkout-card {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid #edf1ee;
+            box-shadow: 0 5px 22px rgba(24, 53, 43, .05);
+            min-width: 0;
+        }
+
+        .checkout-card h2 {
+            font-size: 20px;
+            margin-bottom: 23px;
+            color: #087f5b;
+            font-weight: 800;
+        }
+
+        .checkout-card h2 i {
+            margin-left: 7px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #18352b;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dfe7e2;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #18352b;
+            background: #ffffff;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #087f5b;
+            box-shadow: 0 0 0 3px rgba(8, 127, 91, .08);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #a0aaa4;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* PAYMENT */
+
+        .payment-title {
+            margin-top: 30px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid #e3eae5;
+            border-radius: 10px;
+            margin-bottom: 11px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .payment-option:hover {
+            border-color: #087f5b;
+            background: #f8fcf9;
+        }
+
+        .payment-option input {
+            accent-color: #087f5b;
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: #087f5b;
+            background: #eff8f3;
+        }
+
+        .payment-option span {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .payment-option i {
+            color: #087f5b;
+            margin-left: 5px;
+        }
+
+        /* PAYMENT NOTE */
+
+        .payment-note {
+            background: #fff8ed;
+            border: 1px solid #f3dfad;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+            color: #765719;
+        }
+
+        /* ORDER ITEMS */
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid #edf1ee;
+            font-size: 14px;
+        }
+
+        .order-item > div {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.8;
+        }
+
+        .order-item > div > strong {
+            display: block;
+            color: #18352b;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .order-item div div {
+            color: #7b8981;
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        .order-item > strong {
+            color: #087f5b;
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+            padding-top: 2px;
+        }
+
+        /* ORDER SUMMARY */
+
+        #checkoutItems {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOTAL */
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 19px;
+            font-weight: 800;
+            color: #087f5b;
+            margin-top: 22px;
+            padding-top: 17px;
+            border-top: 1px solid #e7eee9;
+        }
+
+        #checkoutTotal {
+            white-space: nowrap;
+        }
+
+        /* BUTTON */
+
+        .checkout-btn {
+            width: 100%;
+            border: none;
+            background: #087f5b;
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 23px;
+            transition: .2s;
+        }
+
+        .checkout-btn:hover {
+            background: #066448;
+            transform: translateY(-2px);
+        }
+
+        .checkout-btn:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .checkout-btn i {
+            margin-left: 7px;
+        }
+
+        /* BACK LINK */
+
+        .back-to-cart {
+            display: inline-block;
+            color: #087f5b;
+            text-decoration: none;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .back-to-cart:hover {
+            color: #066448;
+        }
+
+        .back-to-cart i {
+            margin-left: 5px;
+        }
+
+        /* CHECKOUT MESSAGE */
+
+        #checkoutMessage {
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        /* EMPTY CHECKOUT */
+
+        .empty-checkout {
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        .empty-checkout i {
+            font-size: 48px;
+            color: #087f5b;
+            margin-bottom: 17px;
+        }
+
+        .empty-checkout h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty-checkout p {
+            color: #718078;
+        }
+
+        .empty-checkout a {
+            display: inline-block;
+            margin-top: 18px;
+            color: white;
+            background: #087f5b;
+            padding: 11px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .checkout-container {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .checkout-title h1 {
+                font-size: 27px;
+            }
+
+            .checkout-card {
+                padding: 21px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .checkout-title h1 {
+                font-size: 24px;
+            }
+
+            .checkout-title p {
+                font-size: 13px;
+            }
+
+            .checkout-card {
+                padding: 17px;
+            }
+
+            .checkout-card h2 {
+                font-size: 18px;
+            }
+
+            .order-item {
+                gap: 8px;
+            }
+
+            .order-item > div > strong {
+                font-size: 14px;
+            }
+
+            .order-item div div {
+                font-size: 12px;
+            }
+
+            .order-item > strong {
+                font-size: 13px;
+            }
+
+            .order-total {
+                font-size: 17px;
+            }
+
+            .checkout-btn {
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         CHECKOUT CONTENT
+    ====================================== -->
+
+    <main class="checkout-container">
+
+        <!-- PAGE TITLE -->
+
+        <header class="checkout-title">
+
+            <h1>إتمام الطلب</h1>
+
+            <p>راجع منتجاتك وأدخل بيانات التوصيل لإرسال طلبك</p>
+
+        </header>
+
+        <div id="checkoutContent" class="checkout-layout">
+
+            <!-- CUSTOMER INFORMATION -->
+
+            <section class="checkout-card">
+
+                <h2>
+                    <i class="fa-solid fa-user"></i>
+                    بيانات العميل
+                </h2>
+
+                <form id="checkoutForm">
+
+                    <!-- CUSTOMER NAME -->
+
+                    <div class="form-group">
+
+                        <label for="customerName">
+                            الاسم بالكامل
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            name="customerName"
+                            placeholder="اكتب اسمك بالكامل"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- CUSTOMER PHONE -->
+
+                    <div class="form-group">
+
+                        <label for="customerPhone">
+                            رقم الموبايل
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customerPhone"
+                            name="customerPhone"
+                            placeholder="01xxxxxxxxx"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            pattern="01[0125][0-9]{8}"
+                            maxlength="11"
+                            minlength="11"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- CUSTOMER ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label for="customerAddress">
+                            عنوان التوصيل
+                        </label>
+
+                        <textarea
+                            id="customerAddress"
+                            name="customerAddress"
+                            placeholder="المحافظة، المنطقة، الشارع، رقم العقار..."
+                            minlength="5"
+                            maxlength="500"
+                            autocomplete="street-address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <!-- ORDER NOTES -->
+
+                    <div class="form-group">
+
+                        <label for="orderNotes">
+                            ملاحظات إضافية (اختياري)
+                        </label>
+
+                        <textarea
+                            id="orderNotes"
+                            name="orderNotes"
+                            placeholder="أي تفاصيل إضافية للطلب"
+                            maxlength="500"
+                        ></textarea>
+
+                    </div>
+
+                    <!-- PAYMENT METHODS -->
+
+                    <h2 class="payment-title">
+                        <i class="fa-solid fa-wallet"></i>
+                        طريقة الدفع
+                    </h2>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="الدفع عند الاستلام"
+                            checked
+                            required
+                        >
+
+                        <span>
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            الدفع عند الاستلام
+                        </span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Vodafone Cash"
+                        >
+
+                        <span>
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            Vodafone Cash
+                        </span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="InstaPay"
+                        >
+
+                        <span>
+                            <i class="fa-solid fa-building-columns"></i>
+                            InstaPay
+                        </span>
+
+                    </label>
+
+                    <!-- PAYMENT INFORMATION -->
+
+                    <div class="payment-note">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        في حالة اختيار Vodafone Cash أو InstaPay،
+                        ستتواصل الصيدلية معك لتأكيد بيانات التحويل
+                        قبل إتمام الطلب.
+
+                    </div>
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="checkout-btn"
+                    >
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        تأكيد الطلب عبر WhatsApp
+
+                    </button>
+
+                </form>
+
+                <!-- BACK TO CART -->
+
+                <a href="cart.html" class="back-to-cart">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    الرجوع إلى السلة
+
+                </a>
+
+            </section>
+
+            <!-- ORDER SUMMARY -->
+
+            <aside class="checkout-card">
+
+                <h2>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    ملخص الطلب
+                </h2>
+
+                <div id="checkoutItems">
+                    <!-- Products loaded by checkout.js -->
+                </div>
+
+                <div class="order-total">
+
+                    <span>الإجمالي</span>
+
+                    <span id="checkoutTotal">
+                        0 جنيه
+                    </span>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/checkout.js"></script>
+
+</body>
+
+</html>

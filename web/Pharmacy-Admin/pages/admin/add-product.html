@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+
+    <title>إضافة منتج | لوحة التحكم</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Cairo", sans-serif;
+            background: #f5f7f8;
+            color: #263238;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: #fff;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e9eeee;
+        }
+
+        .brand {
+            color: #087f5b;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .back-link {
+            color: #087f5b;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 35px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .heading p {
+            color: #7b878c;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #e9eeee;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .025);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dfe7e4;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fff;
+            color: #263238;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #087f5b;
+            box-shadow: 0 0 0 3px rgba(8, 127, 91, .08);
+        }
+
+        .field textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .hint {
+            color: #8a969a;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            grid-column: 1 / -1;
+            font-size: 17px;
+            font-weight: 800;
+            color: #087f5b;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9eeee;
+            margin-top: 8px;
+        }
+
+        .image-preview {
+            display: none;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #e5ece8;
+            margin-top: 5px;
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f7faf8;
+            border: 1px solid #e7efea;
+            border-radius: 9px;
+        }
+
+        .checkbox-field input {
+            width: 18px;
+            height: 18px;
+            accent-color: #087f5b;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-field label {
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .featured-checkbox {
+            background: #fffbeb;
+            border-color: #f3df9b;
+        }
+
+        .featured-checkbox input {
+            accent-color: #d69e18;
+        }
+
+        .featured-checkbox label {
+            color: #805b0b;
+        }
+
+        .featured-icon {
+            color: #d69e18;
+            margin-right: auto;
+            font-size: 17px;
+        }
+
+        .availability-hint {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #7b878c;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .unit-panel {
+            grid-column: 1 / -1;
+            padding: 20px;
+            border: 1px solid #dcebe3;
+            border-radius: 12px;
+            background: #f8fbf9;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .unit-panel[hidden] {
+            display: none !important;
+        }
+
+        .unit-panel h3 {
+            grid-column: 1 / -1;
+            color: #087f5b;
+            font-size: 16px;
+        }
+
+        .unit-panel .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .unit-card {
+            border: 1px solid #e0eae4;
+            border-radius: 10px;
+            padding: 17px;
+            background: #fff;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .unit-card h4 {
+            color: #263f34;
+            font-size: 15px;
+        }
+
+        .unit-note {
+            grid-column: 1 / -1;
+            padding: 12px;
+            background: #edf7f1;
+            border-radius: 8px;
+            color: #426c56;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* Multiple category selection */
+
+        .category-picker {
+            border: 1px solid #dfe7e4;
+            border-radius: 10px;
+            padding: 13px;
+            background: #fff;
+            max-height: 260px;
+            overflow-y: auto;
+            min-height: 55px;
+        }
+
+        .category-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .category-option:hover {
+            background: #f0f8f3;
+        }
+
+        .category-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: #087f5b;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin: 0;
+        }
+
+        .category-option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .category-empty {
+            color: #8a969a;
+            font-size: 13px;
+            padding: 8px;
+        }
+
+        .category-group-title {
+            color: #087f5b;
+            font-weight: 800;
+            font-size: 14px;
+            margin: 12px 0 7px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e9eeee;
+        }
+
+        .category-group-title:first-child {
+            margin-top: 0;
+        }
+
+        .category-selected-count {
+            color: #087f5b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .submit-btn,
+        .cancel-btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 22px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: #087f5b;
+            color: #fff;
+        }
+
+        .submit-btn:hover {
+            background: #06694b;
+        }
+
+        .submit-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .cancel-btn {
+            background: #edf1ef;
+            color: #53615c;
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 20px;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .form-message.error {
+            display: block;
+            color: #b42318;
+            background: #fff0ee;
+        }
+
+        .form-message.success {
+            display: block;
+            color: #087f5b;
+            background: #e8f6ef;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .form-card {
+                padding: 20px 15px;
+            }
+
+            .form-grid,
+            .unit-panel {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .field.full,
+            .unit-panel h3,
+            .unit-panel .field.full {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 21px;
+            }
+
+            .unit-card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="dashboard.html" class="brand">
+            <i class="fa-solid fa-leaf"></i>
+            نبتة | الإدارة
+        </a>
+
+        <a href="products.html" class="back-link">
+            <i class="fa-solid fa-arrow-right"></i>
+            إدارة المنتجات
+        </a>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1 id="formTitle">إضافة منتج جديد</h1>
+            <p>أدخل بيانات المنتج وحدد وحدات البيع والأسعار.</p>
+        </div>
+
+        <section class="form-card">
+
+            <form id="productForm">
+
+                <div class="form-grid">
+
+                    <div class="field full">
+                        <label for="productName">اسم المنتج *</label>
+                        <input type="text" id="productName" placeholder="اكتب اسم المنتج" maxlength="150" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="productDescription">وصف المنتج</label>
+                        <textarea id="productDescription" placeholder="اكتب وصفًا واضحًا للمنتج..."></textarea>
+                    </div>
+
+                    <div class="section-title">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        وحدات البيع والأسعار
+                    </div>
+
+                    <div class="field full">
+                        <label for="saleType">طريقة بيع المنتج *</label>
+                        <select id="saleType" required>
+                            <option value="single">وحدة واحدة</option>
+                            <option value="box_strip">علبة وشريط فرط</option>
+                        </select>
+                        <span class="hint">
+                            اختر طريقة البيع المناسبة لهذا المنتج.
+                        </span>
+                    </div>
+
+                    <div id="singleUnitPanel" class="unit-panel">
+
+                        <h3>بيانات وحدة البيع</h3>
+
+                        <div class="field full">
+                            <label for="singleUnitName">اسم الوحدة *</label>
+                            <input type="text" id="singleUnitName" maxlength="60" placeholder="مثال: قطعة أو عبوة" value="قطعة">
+                        </div>
+
+                        <div class="field">
+                            <label for="singleUnitPrice">السعر *</label>
+                            <input type="number" id="singleUnitPrice" min="0" step="0.01" placeholder="0.00">
+                        </div>
+
+                        <div class="field">
+                            <label for="singleUnitOldPrice">السعر القديم</label>
+                            <input type="number" id="singleUnitOldPrice" min="0" step="0.01" placeholder="اختياري">
+                        </div>
+
+                        <div class="field">
+                            <label for="singleUnitCostPrice">تكلفة شراء الوحدة</label>
+                            <input type="number" id="singleUnitCostPrice" min="0" step="0.01" placeholder="أدخل تكلفة الشراء">
+                            <span class="hint">
+                                معلومة إدارية لحساب الأرباح، ولا تظهر للعملاء.
+                            </span>
+                        </div>
+
+                        <div class="field full">
+                            <div class="checkbox-field">
+                                <input type="checkbox" id="singleUnitAvailable" checked>
+                                <label for="singleUnitAvailable">
+                                    وحدة البيع متاحة للشراء
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="boxStripPanel" class="unit-panel" hidden>
+
+                        <h3>إعدادات العلبة والشريط</h3>
+
+                        <div class="field full">
+                            <label for="stripsPerBox">
+                                عدد الشرائط داخل العلبة *
+                            </label>
+                            <input type="number" id="stripsPerBox" min="1" max="100" step="1" value="3">
+                            <span class="hint">
+                                سيظهر العدد للعميل بجانب اختيار العلبة.
+                            </span>
+                        </div>
+
+                        <div class="unit-card">
+
+                            <h4>
+                                <i class="fa-solid fa-box"></i>
+                                العلبة كاملة
+                            </h4>
+
+                            <div class="field">
+                                <label for="boxPrice">سعر العلبة *</label>
+                                <input type="number" id="boxPrice" min="0" step="0.01" placeholder="0.00">
+                            </div>
+
+                            <div class="field">
+                                <label for="boxOldPrice">السعر القديم للعلبة</label>
+                                <input type="number" id="boxOldPrice" min="0" step="0.01" placeholder="اختياري">
+                            </div>
+
+                            <div class="field">
+                                <label for="boxCostPrice">تكلفة شراء العلبة</label>
+                                <input type="number" id="boxCostPrice" min="0" step="0.01" placeholder="أدخل تكلفة شراء العلبة">
+                                <span class="hint">
+                                    معلومة إدارية لحساب الأرباح، ولا تظهر للعملاء.
+                                </span>
+                            </div>
+
+                            <div class="checkbox-field">
+                                <input type="checkbox" id="boxAvailable" checked>
+                                <label for="boxAvailable">العلبة متاحة</label>
+                            </div>
+
+                        </div>
+
+                        <div class="unit-card">
+
+                            <h4>
+                                <i class="fa-solid fa-tablets"></i>
+                                الشريط الفرط
+                            </h4>
+
+                            <div class="field">
+                                <label for="stripPrice">سعر الشريط *</label>
+                                <input type="number" id="stripPrice" min="0" step="0.01" placeholder="0.00">
+                            </div>
+
+                            <div class="field">
+                                <label for="stripOldPrice">السعر القديم للشريط</label>
+                                <input type="number" id="stripOldPrice" min="0" step="0.01" placeholder="اختياري">
+                            </div>
+
+                            <div class="field">
+                                <label for="stripCostPrice">تكلفة شراء الشريط</label>
+                                <input type="number" id="stripCostPrice" min="0" step="0.01" placeholder="أدخل تكلفة شراء الشريط">
+                                <span class="hint">
+                                    معلومة إدارية لحساب الأرباح، ولا تظهر للعملاء.
+                                </span>
+                            </div>
+
+                            <div class="checkbox-field">
+                                <input type="checkbox" id="stripAvailable" checked>
+                                <label for="stripAvailable">الشريط متاح</label>
+                            </div>
+
+                        </div>
+
+                        <div class="unit-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            سعر العلبة وسعر الشريط مستقلان تمامًا.
+                            يمكنك تحديد كل سعر بنفسك، وتحديد توفر كل وحدة بشكل منفصل.
+                        </div>
+
+                    </div>
+
+                    <input type="hidden" id="productPrice">
+                    <input type="hidden" id="productOldPrice">
+
+                    <div class="section-title">
+                        <i class="fa-solid fa-list"></i>
+                        تصنيف ومعلومات المنتج
+                    </div>
+
+                    <!-- Multiple main categories -->
+                    <div class="field">
+                        <label>الأقسام الرئيسية *</label>
+
+                        <div id="parentCategoriesList" class="category-picker">
+                            <div class="category-empty">
+                                جاري تحميل الأقسام...
+                            </div>
+                        </div>
+
+                        <span id="parentCategoriesCount" class="category-selected-count">
+                            لم يتم اختيار أقسام
+                        </span>
+
+                        <span class="hint">
+                            يمكنك اختيار أكثر من قسم رئيسي للمنتج.
+                        </span>
+                    </div>
+
+                    <!-- Multiple child categories -->
+                    <div class="field">
+                        <label>الأقسام الفرعية</label>
+
+                        <div id="childCategoriesList" class="category-picker">
+                            <div class="category-empty">
+                                اختر قسمًا رئيسيًا أولًا.
+                            </div>
+                        </div>
+
+                        <span id="childCategoriesCount" class="category-selected-count">
+                            لم يتم اختيار أقسام فرعية
+                        </span>
+
+                        <span class="hint">
+                            يمكنك اختيار أكثر من قسم فرعي تابع للأقسام الرئيسية المحددة.
+                        </span>
+                    </div>
+
+                    <div class="field">
+                        <label for="productStock">كمية المخزون *</label>
+                        <input type="number" id="productStock" min="0" step="1" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="productImage">صورة المنتج</label>
+                        <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp">
+
+                        <span class="hint">
+                            الصيغ المسموحة JPG وPNG وWEBP، بحد أقصى 5 ميجابايت.
+                        </span>
+
+                        <img id="imagePreview" class="image-preview" alt="معاينة صورة المنتج">
+                    </div>
+
+                    <div class="field">
+                        <label for="productAvailability">
+                            حالة توفر المنتج *
+                        </label>
+
+                        <select id="productAvailability" required>
+                            <option value="true" selected>متوفر</option>
+                            <option value="false">غير متوفر</option>
+                        </select>
+
+                        <span class="availability-hint">
+                            <i class="fa-solid fa-circle-info"></i>
+                            هذه الحالة تتحكم في توفر المنتج بالكامل.
+                        </span>
+                    </div>
+
+                    <div class="field full">
+                        <div class="checkbox-field">
+                            <input type="checkbox" id="productActive" checked>
+                            <label for="productActive">
+                                نشر المنتج على الموقع
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field full">
+                        <div class="checkbox-field featured-checkbox">
+                            <input type="checkbox" id="productFeatured" name="productFeatured">
+
+                            <label for="productFeatured">
+                                إضافة إلى المنتجات المميزة
+                            </label>
+
+                            <i class="fa-solid fa-star featured-icon"></i>
+                        </div>
+
+                        <span class="hint">
+                            عند تفعيل هذا الاختيار سيظهر المنتج في قسم المنتجات المميزة بالصفحة الرئيسية.
+                        </span>
+                    </div>
+
+                </div>
+
+                <div id="formMessage" class="form-message"></div>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="submitProductButton" class="submit-btn">
+                        إضافة المنتج
+                    </button>
+
+                    <a href="products.html" class="cancel-btn">
+                        إلغاء
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../../js/supabase.js"></script>
+    <script src="../../js/admin-product-form.js"></script>
+
+</body>
+
+</html>

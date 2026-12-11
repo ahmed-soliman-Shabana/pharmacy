@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="صيدلية دكتورة رنا - منتجات الصحة والعناية الشخصية وتجربة تسوق سهلة ومريحة.">
+    <meta name="theme-color" content="#087f5b">
+
+    <title>صيدلية دكتورة رنا | صحتك أولويتنا</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/home.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- HOMEPAGE FINAL POLISH -->
+    <style>
+        /* =========================
+           HERO SLIDER
+        ========================= */
+
+        .home-page .hero-content {
+            min-height: 420px;
+        }
+
+        .home-page .hero-text {
+            grid-column: 2;
+            grid-row: 1;
+            position: relative;
+            z-index: 3;
+        }
+
+        .home-page .hero-slide {
+            display: none;
+            animation: heroSlideIn .65s ease both;
+        }
+
+        .home-page .hero-slide.active {
+            display: block;
+        }
+
+        @keyframes heroSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .home-page .hero-slider-dots {
+            z-index: 5;
+            bottom: 17px;
+        }
+
+        .home-page .hero-slider-dots button {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .55);
+            cursor: pointer;
+            transition: width .3s ease, background .3s ease;
+        }
+
+        .home-page .hero-slider-dots button.active {
+            width: 30px;
+            background: #fff;
+        }
+
+        .home-page .hero-side-arrow {
+            z-index: 5;
+            border: 0;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .home-page .hero-side-arrow:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .home-page .hero-text h1 span {
+            color: #9af2c1;
+        }
+
+        /* =========================
+           MODERN PRODUCT CARDS
+        ========================= */
+
+        .home-page .home-featured-section {
+            padding: 30px 0 45px;
+        }
+
+        .home-page .home-featured-section .products-grid {
+            align-items: stretch;
+            gap: 18px;
+        }
+
+        .home-page .home-featured-section .product-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid #eaf0ec;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(20, 65, 45, .055);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .home-page .home-featured-section .product-card:hover {
+            transform: translateY(-6px);
+            border-color: #cce6d8;
+            box-shadow: 0 14px 30px rgba(20, 65, 45, .12);
+        }
+
+        .home-page .home-featured-section .product-card img {
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .home-page .home-featured-section .product-card>img,
+        .home-page .home-featured-section .product-image img,
+        .home-page .home-featured-section .product-card-image img {
+            width: 100%;
+            height: 190px;
+            padding: 16px;
+            background: #f8fbf9;
+            object-fit: contain;
+        }
+
+        .home-page .home-featured-section .product-image,
+        .home-page .home-featured-section .product-card-image {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 190px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #f8fbf9, #eef7f1);
+        }
+
+        .home-page .home-featured-section .product-image img,
+        .home-page .home-featured-section .product-card-image img {
+            transition: transform .35s ease;
+        }
+
+        .home-page .home-featured-section .product-card:hover .product-image img,
+        .home-page .home-featured-section .product-card:hover .product-card-image img {
+            transform: scale(1.06);
+        }
+
+        .home-page .home-featured-section .product-info,
+        .home-page .home-featured-section .product-card-body,
+        .home-page .home-featured-section .product-details {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 9px;
+            padding: 15px;
+        }
+
+        .home-page .home-featured-section .product-card h3,
+        .home-page .home-featured-section .product-name {
+            min-height: 48px;
+            margin: 0;
+            color: #18352b;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .home-page .home-featured-section .product-card p {
+            color: #77847d;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .home-page .home-featured-section .product-price,
+        .home-page .home-featured-section .price {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+            color: #087f5b;
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .home-page .home-featured-section .old-price,
+        .home-page .home-featured-section del {
+            color: #9aa49e;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .home-page .home-featured-section .discount-badge,
+        .home-page .home-featured-section .discount-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #fff0ed;
+            color: #d94c3d;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .home-page .home-featured-section .featured-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            width: fit-content;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #e8f5ef;
+            color: #087f5b;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .home-page .home-featured-section .product-card button,
+        .home-page .home-featured-section .add-to-cart-btn {
+            width: 100%;
+            min-height: 42px;
+            margin-top: 8px;
+            border: 0;
+            border-radius: 12px;
+            background: #087f5b;
+            color: #fff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .home-page .home-featured-section .product-card button:hover,
+        .home-page .home-featured-section .add-to-cart-btn:hover {
+            background: #066448;
+            transform: translateY(-2px);
+        }
+
+        .home-page .home-featured-section select {
+            width: 100%;
+            min-height: 38px;
+            padding: 5px 10px;
+            border: 1px solid #e2ebe5;
+            border-radius: 10px;
+            background: #fbfdfb;
+            color: #355447;
+            font-family: inherit;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .home-page .home-featured-section select:focus {
+            border-color: #087f5b;
+            box-shadow: 0 0 0 3px rgba(8, 127, 91, .09);
+        }
+
+        .home-page .home-featured-section .out-of-stock,
+        .home-page .home-featured-section .out-of-stock-badge {
+            background: #f1f2f2;
+            color: #7b8580;
+        }
+
+        .home-page .home-featured-section .products-loading {
+            grid-column: 1 / -1;
+            padding: 45px 15px;
+            border: 1px dashed #cfe2d6;
+            border-radius: 18px;
+            background: #fff;
+            color: #087f5b;
+        }
+
+        /* General polish */
+
+        .home-page a,
+        .home-page button {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .home-page a:focus-visible,
+        .home-page button:focus-visible,
+        .home-page input:focus-visible,
+        .home-page select:focus-visible {
+            outline: 3px solid rgba(243, 166, 91, .8);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .home-page .hero-content {
+                min-height: 370px;
+            }
+
+            .home-page .hero-text {
+                grid-column: 1;
+            }
+
+            .home-page .home-featured-section .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .home-page .home-featured-section .product-image,
+            .home-page .home-featured-section .product-card-image {
+                min-height: 150px;
+            }
+
+            .home-page .home-featured-section .product-image img,
+            .home-page .home-featured-section .product-card-image img,
+            .home-page .home-featured-section .product-card>img {
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .home-page .home-featured-section .products-grid {
+                gap: 9px;
+            }
+
+            .home-page .home-featured-section .product-info,
+            .home-page .home-featured-section .product-card-body,
+            .home-page .home-featured-section .product-details {
+                padding: 10px;
+            }
+
+            .home-page .home-featured-section .product-card h3,
+            .home-page .home-featured-section .product-name {
+                font-size: 12px;
+            }
+
+            .home-page .home-featured-section .product-price,
+            .home-page .home-featured-section .price {
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .home-page .hero-slide {
+                animation: none;
+            }
+
+            .home-page .hero-featured-section *,
+            .home-page .hero-content * {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="home-page">
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+        <div class="container announcement-content">
+            <p><i class="fa-solid fa-heart-pulse"></i> صحتك تهمنا، واحتياجاتك لحد باب بيتك</p>
+            <p><i class="fa-solid fa-phone"></i> خدمة العملاء: 01000000000</p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <div class="header-brand-area">
+                <a href="index.html" class="logo" aria-label="صيدلية دكتورة رنا">
+
+                    <div class="pharmacy-logo-mark">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="60" cy="60" r="55" fill="#E8F5EF" />
+                            <path d="M79 15 A48 48 0 1 0 79 105" fill="none" stroke="#E52335" stroke-width="8"
+                                stroke-linecap="round" />
+                            <path d="M36 55 H84 L76 72 Q60 84 44 72 Z" fill="#087F5B" />
+                            <path d="M34 54 H86" fill="none" stroke="#066448" stroke-width="5" stroke-linecap="round" />
+                            <path d="M60 82 V94 M47 97 H73" fill="none" stroke="#087F5B" stroke-width="5"
+                                stroke-linecap="round" />
+                            <path d="M65 25 C82 24 88 37 78 47 C70 55 56 57 59 66 C62 75 78 77 73 88 C70 96 60 98 55 91"
+                                fill="none" stroke="#2879B8" stroke-width="7" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M59 25 Q63 18 72 22 L79 28 Q70 33 61 31 Z" fill="#2879B8" />
+                            <circle cx="70" cy="25" r="1.7" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+
+                    <div class="logo-text">
+                        <h2>صيدلية</h2>
+                        <span>دكتورة رنا</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="search-box">
+                <input type="search" id="homeProductSearch" aria-label="ابحث عن منتج"
+                    placeholder="بتدور على إيه؟ ابحث عن منتجك...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="pages/orders.html" class="header-action">
+                    <i class="fa-solid fa-box"></i>
+                    <span>طلباتي</span>
+                </a>
+
+                <a href="pages/cart.html" class="header-action cart-action">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>السلة</span>
+                    <span class="cart-count" aria-label="عدد المنتجات في السلة">0</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation" aria-label="القائمة الرئيسية">
+            <div class="container nav-content">
+
+                <a href="index.html" class="active" aria-current="page">
+                    <i class="fa-solid fa-house"></i> الرئيسية
+                </a>
+
+                <a href="pages/products.html">
+                    <i class="fa-solid fa-grip"></i> جميع المنتجات
+                </a>
+
+                <a href="pages/offers.html">
+                    <i class="fa-solid fa-tags"></i> العروض
+                </a>
+
+                <a href="#categories">
+                    <i class="fa-solid fa-cubes"></i> الأقسام
+                </a>
+
+                <a href="#about">
+                    <i class="fa-solid fa-circle-info"></i> عن الصيدلية
+                </a>
+
+                <a href="#contact">
+                    <i class="fa-solid fa-envelope"></i> تواصل معنا
+                </a>
+
+            </div>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SLIDER -->
+        <section class="hero-section">
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="hero-text">
+
+                        <!-- SLIDE 1 -->
+                        <div class="hero-slide active">
+
+                            <span class="hero-badge">
+                                <i class="fa-solid fa-capsules"></i>
+                                رعاية أقرب لحياة أفضل
+                            </span>
+
+                            <h1>
+                                صحتك تستحق
+                                <span>اهتمامًا أكبر</span>
+                            </h1>
+
+                            <p>
+                                كل احتياجاتك الصحية ومنتجات العناية الشخصية
+                                في مكان واحد. تسوق بسهولة واستمتع بتجربة شراء مريحة وآمنة.
+                            </p>
+
+                            <div class="hero-buttons">
+                                <a href="pages/products.html" class="btn btn-primary">
+                                    تسوق الآن <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+
+                                <a href="#categories" class="btn btn-outline">
+                                    اكتشف الأقسام <i class="fa-solid fa-grip"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                        <!-- SLIDE 2 -->
+                        <div class="hero-slide">
+
+                            <span class="hero-badge">
+                                <i class="fa-solid fa-tags"></i>
+                                اختيارات تستحق الاكتشاف
+                            </span>
+
+                            <h1>
+                                عروض مميزة
+                                <span>وفر في مشترياتك</span>
+                            </h1>
+
+                            <p>
+                                اكتشف المنتجات والعروض المتاحة في صيدلية دكتورة رنا،
+                                وتصفح اختيارات متنوعة تناسب احتياجاتك.
+                            </p>
+
+                            <div class="hero-buttons">
+                                <a href="pages/offers.html" class="btn btn-primary">
+                                    اكتشف العروض <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+
+                                <a href="pages/products.html" class="btn btn-outline">
+                                    تصفح المنتجات <i class="fa-solid fa-bag-shopping"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                        <!-- SLIDE 3 -->
+                        <div class="hero-slide">
+
+                            <span class="hero-badge">
+                                <i class="fa-solid fa-truck-fast"></i>
+                                تجربة تسوق أسهل
+                            </span>
+
+                            <h1>
+                                اطلب احتياجاتك
+                                <span>بكل سهولة</span>
+                            </h1>
+
+                            <p>
+                                تصفح المنتجات، أضف احتياجاتك إلى السلة،
+                                وأكمل طلبك بخطوات بسيطة من مكانك.
+                            </p>
+
+                            <div class="hero-buttons">
+                                <a href="pages/products.html" class="btn btn-primary">
+                                    ابدأ التسوق <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+
+                                <a href="pages/orders.html" class="btn btn-outline">
+                                    تابع طلباتك <i class="fa-solid fa-box"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                        <!-- TRUST ITEMS -->
+                        <div class="hero-trust-items">
+
+                            <div>
+                                <i class="fa-solid fa-truck-fast"></i>
+                                <span>توصيل للمنزل<small>لحد باب بيتك</small></span>
+                            </div>
+
+                            <div>
+                                <i class="fa-solid fa-shield-heart"></i>
+                                <span>رعاية واهتمام<small>تجربة تسوق مريحة</small></span>
+                            </div>
+
+                            <div>
+                                <i class="fa-solid fa-wallet"></i>
+                                <span>طرق دفع متنوعة<small>اختر الطريقة المناسبة</small></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- HERO VISUAL -->
+                    <div class="hero-visual" aria-hidden="true">
+
+                        <div class="hero-glow"></div>
+
+                        <div class="hero-medicine-scene">
+                            <i class="fa-solid fa-mortar-pestle hero-mortar"></i>
+                            <i class="fa-solid fa-prescription-bottle-medical hero-bottle"></i>
+                            <i class="fa-solid fa-capsules hero-capsules"></i>
+                            <i class="fa-solid fa-leaf hero-leaf"></i>
+                            <i class="fa-solid fa-shield-heart hero-shield"></i>
+                        </div>
+
+                        <div class="hero-orbit orbit-one"></div>
+                        <div class="hero-orbit orbit-two"></div>
+
+                    </div>
+
+                    <!-- SLIDER DOTS -->
+                    <div class="hero-slider-dots" aria-label="اختيار الشريحة">
+                        <button type="button" class="active" aria-label="الشريحة الأولى" aria-current="true"></button>
+                        <button type="button" aria-label="الشريحة الثانية"></button>
+                        <button type="button" aria-label="الشريحة الثالثة"></button>
+                    </div>
+
+                    <!-- SLIDER ARROWS -->
+                    <button type="button" class="hero-side-arrow hero-side-prev" aria-label="الشريحة السابقة">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <button type="button" class="hero-side-arrow hero-side-next" aria-label="الشريحة التالية">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features-section">
+            <div class="container features-grid">
+
+                <div class="feature-card">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <div>
+                        <h3>توصيل للمنزل</h3>
+                        <p>استلم طلبك بسهولة</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fa-solid fa-headset"></i>
+                    <div>
+                        <h3>تجربة موثوقة</h3>
+                        <p>اهتمام بجودة الخدمة</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <h3>خدمة العملاء</h3>
+                        <p>نحن هنا لمساعدتك</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fa-solid fa-wallet"></i>
+                    <div>
+                        <h3>طرق دفع متنوعة</h3>
+                        <p>اختر الطريقة المناسبة</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DISCOVERY: CATEGORIES + OFFERS -->
+        <section class="home-discovery-section" id="categories">
+
+            <div class="container home-discovery-layout">
+
+                <!-- OFFERS BANNER -->
+                <a href="pages/offers.html" class="home-offers-banner">
+
+                    <div class="home-offers-content">
+                        <span>عروض صيدلية دكتورة رنا</span>
+                        <h2>اختيارات مميزة<br>وعروض تستحق الاكتشاف</h2>
+                        <p>تابع أحدث العروض والخصومات المتاحة من الصيدلية.</p>
+
+                        <span class="home-offers-button">
+                            اكتشف العروض
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </div>
+
+                    <div class="home-offers-art" aria-hidden="true">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <i class="fa-solid fa-tags"></i>
+                        <span>خصم</span>
+                    </div>
+
+                </a>
+
+                <!-- CATEGORIES -->
+                <div class="home-categories-area">
+
+                    <div class="home-section-heading">
+                        <div>
+                            <h2>تسوق حسب القسم</h2>
+                            <p>كل ما تحتاجه للعناية بصحتك في مكان واحد</p>
+                        </div>
+
+                        <a href="pages/products.html" class="home-small-link">
+                            جميع الأقسام <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+
+
+                  
+
+<div class="home-categories-grid">
+
+    <!-- العناية بالبشرة -->
+    <a href="pages/products.html?category=العناية%20بالبشرة"
+       class="home-category-card category-skin">
+        <div class="home-category-image">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=700&auto=format&fit=crop&q=90"
+                 alt="العناية بالبشرة" loading="lazy">
+            <span class="category-image-overlay"></span>
+        </div>
+        <div class="home-category-info">
+            <h3>العناية بالبشرة</h3>
+            <span>اكتشف المنتجات <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+    </a>
+
+    <!-- العناية بالشعر -->
+    <a href="pages/products.html?category=العناية%20بالشعر"
+       class="home-category-card category-hair">
+        <div class="home-category-image">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700&auto=format&fit=crop&q=90"
+                 alt="العناية بالشعر" loading="lazy">
+            <span class="category-image-overlay"></span>
+        </div>
+        <div class="home-category-info">
+            <h3>العناية بالشعر</h3>
+            <span>اكتشف المنتجات <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+    </a>
+
+    <!-- الفيتامينات -->
+    <a href="pages/products.html?category=الفيتامينات"
+       class="home-category-card category-vitamins">
+        <div class="home-category-image">
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=700&auto=format&fit=crop&q=90"
+                 alt="الفيتامينات" loading="lazy">
+            <span class="category-image-overlay"></span>
+        </div>
+        <div class="home-category-info">
+            <h3>الفيتامينات</h3>
+            <span>اكتشف المنتجات <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+    </a>
+
+    <!-- المستلزمات الطبية -->
+    <a href="pages/products.html?category=مستلزمات%20طبية"
+       class="home-category-card category-medical">
+        <div class="home-category-image">
+            <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=700&auto=format&fit=crop&q=90"
+                 alt="المستلزمات الطبية" loading="lazy">
+            <span class="category-image-overlay"></span>
+        </div>
+        <div class="home-category-info">
+            <h3>مستلزمات طبية</h3>
+            <span>اكتشف المنتجات <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+    </a>
+
+    <!-- الأم والطفل -->
+    <a href="pages/products.html?category=الأم%20والطفل"
+       class="home-category-card category-baby">
+        <div class="home-category-image">
+            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=700&auto=format&fit=crop&q=90"
+                 alt="الأم والطفل" loading="lazy">
+            <span class="category-image-overlay"></span>
+        </div>
+        <div class="home-category-info">
+            <h3>الأم والطفل</h3>
+            <span>اكتشف المنتجات <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+    </a>
+
+    <!-- العناية الشخصية -->
+    <a href="pages/products.html?category=العناية%20الشخصية"
+       class="home-category-card category-personal">
+        <div class="home-category-image">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700&auto=format&fit=crop&q=90"
+                 alt="العناية الشخصية" loading="lazy">
+            <span class="category-image-overlay"></span>
+        </div>
+        <div class="home-category-info">
+            <h3>العناية الشخصية</h3>
+            <span>اكتشف المنتجات <i class="fa-solid fa-arrow-left"></i></span>
+        </div>
+    </a>
+
+</div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section products-section home-featured-section">
+
+            <div class="container">
+
+                <div class="home-section-heading featured-heading">
+
+                    <div>
+                        <h2>منتجات مميزة</h2>
+                        <p>اكتشف بعض المنتجات المتاحة في متجرنا</p>
+                    </div>
+
+                    <a href="pages/products.html" class="home-small-link">
+                        عرض جميع المنتجات
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+                <div class="products-grid" id="homeProductsGrid">
+
+                    <div class="products-loading">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>جاري تحميل المنتجات...</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+            <div class="container about-content">
+
+                <div class="about-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <span class="section-subtitle">صيدلية دكتورة رنا — صحتك أولويتنا</span>
+                    <h2>تجربة أسهل لاهتمام أكبر بصحتك</h2>
+                    <p>
+                        نساعدك على تصفح المنتجات والعروض وطلب احتياجاتك
+                        بسهولة من خلال تجربة تسوق بسيطة ومريحة.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <div class="pharmacy-logo-mark">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="60" cy="60" r="55" fill="#E8F5EF" />
+                            <path d="M79 15 A48 48 0 1 0 79 105" fill="none" stroke="#E52335" stroke-width="8"
+                                stroke-linecap="round" />
+                            <path d="M36 55 H84 L76 72 Q60 84 44 72 Z" fill="#087F5B" />
+                            <path d="M34 54 H86" fill="none" stroke="#066448" stroke-width="5" stroke-linecap="round" />
+                            <path d="M60 82 V94 M47 97 H73" fill="none" stroke="#087F5B" stroke-width="5"
+                                stroke-linecap="round" />
+                            <path d="M65 25 C82 24 88 37 78 47 C70 55 56 57 59 66 C62 75 78 77 73 88 C70 96 60 98 55 91"
+                                fill="none" stroke="#2879B8" stroke-width="7" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M59 25 Q63 18 72 22 L79 28 Q70 33 61 31 Z" fill="#2879B8" />
+                            <circle cx="70" cy="25" r="1.7" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+
+                    <div class="logo-text">
+                        <h2>صيدلية</h2>
+                        <span>دكتورة رنا</span>
+                    </div>
+                </a>
+
+                <p>تجربة تسوق صحية بسيطة وسهلة، كل احتياجاتك في مكان واحد.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <a href="index.html">الرئيسية</a>
+                <a href="pages/products.html">المنتجات</a>
+                <a href="pages/offers.html">العروض</a>
+                <a href="#about">عن الصيدلية</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <a href="pages/orders.html">طلباتي</a>
+                <a href="pages/cart.html">سلة المشتريات</a>
+                <a href="pages/checkout.html">إتمام الطلب</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>تواصل معنا</h3>
+                <p><i class="fa-solid fa-phone"></i> 01000000000</p>
+                <p><i class="fa-solid fa-location-dot"></i> عنوان الصيدلية يضاف لاحقًا</p>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 صيدلية دكتورة رنا — جميع الحقوق محفوظة</p>
+            <span>صحتك أولويتنا <i class="fa-solid fa-heart"></i></span>
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/home-products.js"></script>
+
+    <!-- HERO SLIDER SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const hero = document.querySelector(".hero-content");
+
+            if (!hero) return;
+
+            const slides = Array.from(hero.querySelectorAll(".hero-slide"));
+            const dots = Array.from(hero.querySelectorAll(".hero-slider-dots button"));
+            const prevButton = hero.querySelector(".hero-side-prev");
+            const nextButton = hero.querySelector(".hero-side-next");
+
+            if (!slides.length) return;
+
+            let currentSlide = 0;
+            let sliderInterval = null;
+
+            function showSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("active", i === currentSlide);
+                });
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle("active", i === currentSlide);
+
+                    if (i === currentSlide) {
+                        dot.setAttribute("aria-current", "true");
+                    } else {
+                        dot.removeAttribute("aria-current");
+                    }
+                });
+            }
+
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            function previousSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            function startSlider() {
+                stopSlider();
+
+                sliderInterval = setInterval(nextSlide, 5000);
+            }
+
+            function stopSlider() {
+                if (sliderInterval) {
+                    clearInterval(sliderInterval);
+                    sliderInterval = null;
+                }
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener("click", function () {
+                    showSlide(index);
+                    startSlider();
+                });
+            });
+
+            if (nextButton) {
+                nextButton.addEventListener("click", function () {
+                    nextSlide();
+                    startSlider();
+                });
+            }
+
+            if (prevButton) {
+                prevButton.addEventListener("click", function () {
+                    previousSlide();
+                    startSlider();
+                });
+            }
+
+            // إيقاف التبديل أثناء وجود المؤشر فوق السلايدر
+            hero.addEventListener("mouseenter", stopSlider);
+            hero.addEventListener("mouseleave", startSlider);
+
+            // احترام إعداد تقليل الحركة في الجهاز
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+            if (!reducedMotion.matches) {
+                startSlider();
+            }
+
+            showSlide(0);
+        });
+    </script>
+
+</body>
+
+</html>

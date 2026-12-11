@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+
+    <title>تسجيل دخول الإدارة | صيدلية دكتورة رنا</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #087f5b;
+            --primary-dark: #066448;
+            --text: #18352b;
+            --muted: #7b8982;
+            --border: #e6ede9;
+            --background: #f5f8f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+        }
+
+        .login-layout {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 650px;
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 0.95fr;
+            box-shadow: 0 20px 65px rgba(24, 53, 43, 0.09);
+            border: 1px solid rgba(8, 127, 91, 0.06);
+        }
+
+        /* الجانب التعريفي */
+
+        .welcome-panel {
+            background: linear-gradient(145deg, #087f5b 0%, #066448 100%);
+            color: white;
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 50%;
+            top: -190px;
+            right: -170px;
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 50%;
+            bottom: -170px;
+            left: -130px;
+        }
+
+        .welcome-content,
+        .welcome-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-name {
+            font-size: 29px;
+            font-weight: 900;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .brand-description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+        }
+
+        .welcome-message {
+            margin-top: 100px;
+        }
+
+        .welcome-message h1 {
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .welcome-message p {
+            font-size: 15px;
+            line-height: 2.1;
+            color: rgba(255, 255, 255, 0.82);
+            max-width: 390px;
+        }
+
+        .welcome-line {
+            width: 55px;
+            height: 4px;
+            border-radius: 10px;
+            background: #f3a65b;
+            margin-top: 27px;
+        }
+
+        .welcome-footer {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* نموذج تسجيل الدخول */
+
+        .form-panel {
+            padding: 65px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 38px;
+        }
+
+        .form-heading .eyebrow {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            margin-bottom: 13px;
+        }
+
+        .form-heading h2 {
+            font-size: 27px;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: #304b40;
+            margin-bottom: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 55px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 0 17px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: #fbfcfb;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #a7b2ac;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(8, 127, 91, 0.08);
+        }
+
+        .forgot-password {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: -5px;
+            margin-bottom: 27px;
+        }
+
+        .forgot-password button {
+            border: none;
+            background: none;
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 5px 0;
+            transition: 0.2s;
+        }
+
+        .forgot-password button:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 55px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #087f5b, #066448);
+            color: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 7px 18px rgba(8, 127, 91, 0.17);
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 23px rgba(8, 127, 91, 0.23);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-message {
+            margin-top: 18px;
+            padding: 11px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.8;
+            text-align: center;
+            display: none;
+        }
+
+        .login-message:not(:empty) {
+            display: block;
+        }
+
+        .form-bottom {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #edf1ee;
+            text-align: center;
+            color: #98a49d;
+            font-size: 11px;
+        }
+
+        /* الموبايل */
+
+        @media (max-width: 800px) {
+            body {
+                padding: 20px;
+                align-items: center;
+            }
+
+            .login-layout {
+                max-width: 470px;
+                min-height: auto;
+                grid-template-columns: 1fr;
+                border-radius: 20px;
+            }
+
+            .welcome-panel {
+                padding: 27px 30px;
+                min-height: 175px;
+            }
+
+            .brand-name {
+                font-size: 22px;
+            }
+
+            .brand-description {
+                font-size: 12px;
+            }
+
+            .welcome-message {
+                margin-top: 22px;
+            }
+
+            .welcome-message h1 {
+                font-size: 23px;
+                margin-bottom: 5px;
+            }
+
+            .welcome-message p {
+                font-size: 12px;
+                line-height: 1.8;
+            }
+
+            .welcome-line,
+            .welcome-footer {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 35px 30px 30px;
+            }
+
+            .form-heading {
+                margin-bottom: 27px;
+            }
+
+            .form-heading h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding: 12px;
+            }
+
+            .welcome-panel {
+                padding: 23px;
+            }
+
+            .form-panel {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-layout">
+
+        <section class="welcome-panel">
+
+            <div class="welcome-content">
+
+                <div class="brand-name">
+                    صيدلية دكتورة رنا
+                </div>
+
+                <div class="brand-description">
+                    نظام إدارة الصيدلية
+                </div>
+
+                <div class="welcome-message">
+                    <h1>
+                        إدارة أسهل،
+                        <br>
+                        وخدمة أفضل.
+                    </h1>
+
+                    <p>
+                        مرحباً بك في لوحة إدارة صيدلية دكتورة رنا.
+                        يمكنك متابعة المنتجات والطلبات وإدارة إعدادات الصيدلية من مكان واحد.
+                    </p>
+
+                    <div class="welcome-line"></div>
+                </div>
+
+            </div>
+
+            <div class="welcome-footer">
+                © جميع الحقوق محفوظة لصيدلية دكتورة رنا
+            </div>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+                <span class="eyebrow">لوحة التحكم</span>
+
+                <h2>تسجيل الدخول</h2>
+
+                <p>
+                    أدخل بيانات حساب الإدارة للوصول إلى لوحة التحكم.
+                </p>
+            </div>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="adminEmail">البريد الإلكتروني</label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            placeholder="أدخل البريد الإلكتروني"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">كلمة المرور</label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            placeholder="أدخل كلمة المرور"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="forgot-password">
+                    <button type="button" id="forgotPasswordButton">
+                        هل نسيت كلمة المرور؟
+                    </button>
+                </div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    تسجيل الدخول
+                </button>
+
+                <div id="loginMessage" class="login-message"></div>
+
+            </form>
+
+            <div class="form-bottom">
+                نظام إدارة صيدلية دكتورة رنا
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/supabase.js"></script>
+    <script src="../../js/admin-auth.js"></script>
+
+</body>
+</html>

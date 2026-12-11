@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+
+    <title>إدارة الطلبات | صيدلية دكتورة رنا</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f5f8f6;
+            color: #18352b;
+        }
+
+        .orders-admin {
+            max-width: 1280px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            color: #087f5b;
+            font-size: 27px;
+            font-weight: 800;
+            margin: 0 0 5px;
+        }
+
+        .page-heading p {
+            color: #7b8981;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .heading-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .refresh-btn {
+            background: #087f5b;
+            color: #fff;
+        }
+
+        .refresh-btn:hover {
+            background: #066448;
+        }
+
+        .logout-btn {
+            background: #fff;
+            color: #b42318;
+            border: 1px solid #f0d6d3;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e8efeb;
+            border-radius: 13px;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .025);
+        }
+
+        .stat-card span {
+            color: #7b8981;
+            font-size: 13px;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #087f5b;
+            font-size: 24px;
+            margin-top: 7px;
+        }
+
+        .orders-panel {
+            background: #fff;
+            border: 1px solid #e8efeb;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .orders-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .orders-toolbar input,
+        .orders-toolbar select {
+            border: 1px solid #dfe7e2;
+            border-radius: 9px;
+            padding: 11px 13px;
+            font-family: inherit;
+            outline: none;
+            background: #fff;
+            color: #18352b;
+        }
+
+        .orders-toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .orders-toolbar input:focus,
+        .orders-toolbar select:focus {
+            border-color: #087f5b;
+        }
+
+        .orders-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .order-card {
+            border: 1px solid #e5ece7;
+            border-radius: 13px;
+            padding: 18px;
+            background: #fff;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #edf1ee;
+        }
+
+        .order-number {
+            font-weight: 800;
+            color: #087f5b;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-date {
+            color: #84918b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .order-status {
+            display: inline-flex;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            background: #fff5df;
+            color: #9a6a12;
+        }
+
+        .order-status.confirmed {
+            background: #e8f5ef;
+            color: #087f5b;
+        }
+
+        .order-status.preparing {
+            background: #eaf2ff;
+            color: #2760a5;
+        }
+
+        .order-status.delivered {
+            background: #e6f6eb;
+            color: #24783b;
+        }
+
+        .order-status.cancelled {
+            background: #fff0ef;
+            color: #b42318;
+        }
+
+        .customer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            padding: 16px 0;
+        }
+
+        .customer-field {
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            min-width: 0;
+        }
+
+        .customer-field span {
+            display: block;
+            color: #84918b;
+            font-size: 12px;
+        }
+
+        .customer-field strong {
+            color: #18352b;
+        }
+
+        .phone-link {
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: 700;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .order-products {
+            background: #f8faf9;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 4px;
+        }
+
+        .order-products h3 {
+            color: #087f5b;
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+
+        .product-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e8efeb;
+            font-size: 13px;
+        }
+
+        .product-line:last-child {
+            border-bottom: 0;
+        }
+
+        .product-line-info {
+            min-width: 0;
+            line-height: 1.9;
+        }
+
+        .product-line-info strong {
+            display: block;
+            color: #18352b;
+        }
+
+        .product-line-info span {
+            color: #7b8981;
+            font-size: 12px;
+        }
+
+        .product-line-total {
+            color: #087f5b;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .order-notes {
+            margin-top: 12px;
+            padding: 11px;
+            border-radius: 8px;
+            background: #fff8ed;
+            color: #765719;
+            font-size: 12px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .order-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 13px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .order-total {
+            color: #087f5b;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .order-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-control label {
+            font-size: 12px;
+            color: #7b8981;
+        }
+
+        .status-control select {
+            border: 1px solid #dfe7e2;
+            border-radius: 8px;
+            padding: 9px;
+            font-family: inherit;
+            font-size: 12px;
+            background: #fff;
+        }
+
+        .status-control button,
+        .print-order-btn {
+            border: 0;
+            background: #087f5b;
+            color: #fff;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .print-order-btn {
+            background: #eef6f2;
+            color: #087f5b;
+            border: 1px solid #dcece4;
+        }
+
+        .status-control button:disabled,
+        .refresh-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .empty-state,
+        .loading-state {
+            text-align: center;
+            padding: 42px 15px;
+            color: #84918b;
+        }
+
+        .empty-state i,
+        .loading-state i {
+            font-size: 32px;
+            color: #087f5b;
+            margin-bottom: 12px;
+        }
+
+        .page-message {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .page-message.error {
+            display: block;
+            background: #fff0ef;
+            color: #b42318;
+        }
+
+        .page-message.success {
+            display: block;
+            background: #e8f5ef;
+            color: #087f5b;
+        }
+
+        /* =====================================
+           DELIVERED ORDERS ARCHIVE
+        ===================================== */
+
+        .archive-panel {
+            margin-top: 25px;
+            background: #fff;
+            border: 1px solid #e8efeb;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .archive-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .archive-heading h2 {
+            color: #087f5b;
+            font-size: 19px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .archive-count {
+            background: #e8f5ef;
+            color: #087f5b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .archive-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 13px;
+            margin-bottom: 17px;
+            border-radius: 10px;
+            background: #f7faf8;
+        }
+
+        .archive-toolbar label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #315347;
+            font-size: 13px;
+            font-weight: 700;
+            margin-left: auto;
+            cursor: pointer;
+        }
+
+        .archive-toolbar input[type="checkbox"],
+        .archive-select-order {
+            width: 17px;
+            height: 17px;
+            accent-color: #087f5b;
+            cursor: pointer;
+        }
+
+        .archive-btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 9px 13px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .archive-delete-selected {
+            background: #fff0ef;
+            color: #b42318;
+        }
+
+        .archive-delete-all {
+            background: #b42318;
+            color: #fff;
+        }
+
+        .archive-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .archive-select-order {
+            margin-left: 8px;
+        }
+
+        .archive-note {
+            color: #7b8981;
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0 0 15px;
+        }
+
+        .archive-order-select {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: #315347;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media(max-width:850px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width:550px) {
+            .orders-admin {
+                padding: 0 12px;
+                margin: 22px auto;
+            }
+
+            .orders-panel {
+                padding: 12px;
+            }
+
+            .customer-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .order-card {
+                padding: 12px;
+            }
+
+            .stats-grid {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .stat-card strong {
+                font-size: 20px;
+            }
+
+            .orders-toolbar input {
+                min-width: 100%;
+            }
+
+            .order-actions,
+            .status-control {
+                width: 100%;
+            }
+
+            .status-control select {
+                flex: 1;
+            }
+
+            .status-control button,
+            .print-order-btn {
+                flex: 1;
+            }
+
+            .order-total {
+                font-size: 18px;
+            }
+
+            .archive-panel {
+                padding: 12px;
+            }
+
+            .archive-toolbar {
+                align-items: stretch;
+            }
+
+            .archive-toolbar label {
+                width: 100%;
+            }
+
+            .archive-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="orders-admin">
+
+        <!-- PAGE HEADER -->
+        <header class="page-heading">
+
+            <div>
+                <h1>
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    إدارة الطلبات
+                </h1>
+
+                <p>
+                    متابعة طلبات العملاء وإدارة حالتها وطباعة الفواتير
+                </p>
+            </div>
+
+
+            <div class="heading-actions">
+
+                <a href="dashboard.html" class="action-btn refresh-btn">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    العودة إلى لوحة التحكم
+                </a>
+
+                <button type="button" class="action-btn refresh-btn" id="refreshOrders">
+                    <i class="fa-solid fa-rotate"></i>
+                    تحديث الطلبات
+                </button>
+
+                <button type="button" class="action-btn logout-btn" id="logoutButton">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    تسجيل الخروج
+                </button>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid" aria-label="إحصائيات الطلبات">
+
+            <div class="stat-card">
+                <span>كل الطلبات</span>
+                <strong id="totalOrders">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>قيد المراجعة</span>
+                <strong id="pendingOrders">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>تم التسليم</span>
+                <strong id="deliveredOrders">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>مبيعات الطلبات المسلّمة</span>
+                <strong id="totalSales">0 جنيه</strong>
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVE ORDERS -->
+        <section class="orders-panel">
+
+            <div id="pageMessage" class="page-message" role="status" aria-live="polite"></div>
+
+            <div class="orders-toolbar">
+
+                <input type="search" id="orderSearch" placeholder="ابحث باسم العميل أو رقم الطلب أو الهاتف..."
+                    aria-label="بحث في الطلبات">
+
+                <select id="statusFilter" aria-label="تصفية حسب الحالة">
+
+                    <option value="all">كل الحالات</option>
+                    <option value="pending">قيد المراجعة</option>
+                    <option value="confirmed">تم التأكيد</option>
+                    <option value="processing">جاري التجهيز</option>
+                    <option value="shipped">تم الشحن</option>
+                    <option value="completed">تم التسليم</option>
+                    <option value="cancelled">ملغي</option>
+
+                </select>
+
+            </div>
+
+            <div id="ordersList" class="orders-list">
+
+                <div class="loading-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <p>جاري تحميل الطلبات...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DELIVERED ORDERS ARCHIVE -->
+        <section class="archive-panel">
+
+            <div class="archive-heading">
+
+                <h2>
+                    <i class="fa-solid fa-box-archive"></i>
+                    الطلبات التي تم تسليمها
+                </h2>
+
+                <span class="archive-count" id="archiveCount">
+                    0 طلب
+                </span>
+
+            </div>
+
+            <p class="archive-note">
+                الطلبات التي تم تسليمها تظهر هنا تلقائيًا.
+                يمكنك إخفاؤها من الأرشيف دون حذف بياناتها أو التأثير على المبيعات والأرباح.
+            </p>
+
+            <div class="archive-toolbar">
+
+                <label>
+                    <input type="checkbox" id="selectAllDelivered">
+                    تحديد كل الطلبات
+                </label>
+
+                <button type="button" class="archive-btn archive-delete-selected" id="hideSelectedDelivered" disabled>
+                    <i class="fa-solid fa-eye-slash"></i>
+                    إخفاء المحدد
+                </button>
+
+                <button type="button" class="archive-btn archive-delete-all" id="hideAllDelivered" disabled>
+                    <i class="fa-solid fa-box-archive"></i>
+                    إخفاء الكل
+                </button>
+
+            </div>
+
+            <div id="deliveredOrdersList" class="orders-list">
+
+                <div class="empty-state">
+                    <i class="fa-solid fa-box-open"></i>
+                    <p>جاري تحميل الأرشيف...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/supabase.js"></script>
+    <script src="../../js/admin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+    <meta name="description" content="اكتشف أحدث العروض والخصومات من صيدلية دكتورة رنا.">
+
+    <title>العروض والخصومات | صيدلية دكتورة رنا</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/home.css">
+
+    <style>
+        /* =====================================
+           OFFERS PAGE CONTENT
+           Shared header, footer and product cards
+           are styled by home.css
+        ===================================== */
+
+        .offers-page {
+            width: min(1440px, 94%);
+            margin: 35px auto 75px;
+        }
+
+        .offers-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            color: #78877f;
+            font-size: 12px;
+        }
+
+        .offers-breadcrumb a {
+            color: #087f5b;
+            font-weight: 700;
+        }
+
+        .offers-breadcrumb i {
+            font-size: 9px;
+        }
+
+        /* HERO */
+
+        .offers-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            min-height: 265px;
+            padding: 42px 48px;
+            margin-bottom: 38px;
+            overflow: hidden;
+            border: 1px solid #f3e5d7;
+            border-radius: 25px;
+            background: linear-gradient(115deg, #fff5e9, #fffaf4);
+        }
+
+        .offers-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+
+        .offers-hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            margin-bottom: 13px;
+            border-radius: 50px;
+            background: #fff;
+            color: #d88737;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .offers-hero h1 {
+            margin: 0 0 10px;
+            color: #75451f;
+            font-size: clamp(27px, 4vw, 39px);
+            line-height: 1.5;
+            font-weight: 800;
+        }
+
+        .offers-hero p {
+            margin: 0;
+            color: #8a715c;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .offers-hero-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 170px;
+            height: 170px;
+            min-width: 170px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.8);
+            color: #e69a4c;
+            font-size: 75px;
+            box-shadow: 0 15px 40px rgba(190,125,55,.08);
+        }
+
+        /* HEADING */
+
+        .offers-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .offers-heading h2 {
+            margin: 0;
+            color: #18352b;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .offers-heading p {
+            margin: 5px 0 0;
+            color: #78877f;
+            font-size: 12px;
+        }
+
+        .offers-heading-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #d88737;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* SEARCH HINT */
+
+        .offers-search-hint {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            padding: 13px 16px;
+            border: 1px solid #e8eee9;
+            border-radius: 12px;
+            background: #fff;
+            color: #78877f;
+            font-size: 12px;
+        }
+
+        .offers-search-hint i {
+            color: #087f5b;
+        }
+
+        /* GRID LAYOUT */
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 19px;
+        }
+
+        /* PRODUCT CARD IMAGE SIZING */
+
+        .offers-grid .product-card {
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .offers-grid .product-image {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            min-height: 215px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 14px;
+        }
+
+        .offers-grid .product-image img {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            mix-blend-mode: multiply;
+        }
+
+        .offers-grid .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* LOADING / EMPTY / ERROR */
+
+        .offers-loading,
+        .offers-empty,
+        .offers-error {
+            grid-column: 1 / -1;
+            padding: 65px 20px;
+            border: 1px dashed #dce8df;
+            border-radius: 17px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .offers-loading i,
+        .offers-empty i,
+        .offers-error i {
+            display: block;
+            margin-bottom: 17px;
+            color: #91b9a2;
+            font-size: 48px;
+        }
+
+        .offers-loading h3,
+        .offers-empty h3,
+        .offers-error h3 {
+            margin: 0 0 8px;
+            color: #18352b;
+            font-size: 18px;
+        }
+
+        .offers-loading p,
+        .offers-empty p,
+        .offers-error p {
+            margin: 0;
+            color: #78877f;
+            font-size: 13px;
+        }
+
+        /* NOTE */
+
+        .offers-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 17px 20px;
+            margin-top: 35px;
+            border: 1px solid #e2eee5;
+            border-radius: 13px;
+            background: #f0f7f2;
+            color: #61776a;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .offers-note i {
+            margin-top: 3px;
+            color: #087f5b;
+            font-size: 17px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .offers-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .offers-hero {
+                min-height: 220px;
+                padding: 30px;
+            }
+
+            .offers-hero-icon {
+                width: 125px;
+                height: 125px;
+                min-width: 125px;
+                font-size: 55px;
+            }
+
+            .offers-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .offers-grid .product-image {
+                height: 175px;
+                min-height: 175px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .offers-page {
+                width: 93%;
+                margin-top: 23px;
+            }
+
+            .offers-breadcrumb {
+                margin-bottom: 15px;
+                font-size: 10px;
+            }
+
+            .offers-hero {
+                min-height: auto;
+                padding: 25px 19px;
+                margin-bottom: 27px;
+                border-radius: 18px;
+            }
+
+            .offers-hero h1 {
+                font-size: 24px;
+            }
+
+            .offers-hero p {
+                font-size: 11px;
+            }
+
+            .offers-hero-icon {
+                width: 72px;
+                height: 72px;
+                min-width: 72px;
+                font-size: 32px;
+            }
+
+            .offers-hero-label {
+                font-size: 10px;
+            }
+
+            .offers-heading h2 {
+                font-size: 16px;
+            }
+
+            .offers-heading-label {
+                font-size: 10px;
+            }
+
+            .offers-grid {
+                gap: 10px;
+            }
+
+            .offers-grid .product-image {
+                height: 150px;
+                min-height: 150px;
+                padding: 10px;
+            }
+
+            .offers-note {
+                padding: 13px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .offers-hero-icon {
+                display: none;
+            }
+
+            .offers-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .offers-grid .product-image {
+                height: 130px;
+                min-height: 130px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .offers-page *,
+            .offers-page *::before,
+            .offers-page *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="home-page">
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+        <div class="container announcement-content">
+            <p><i class="fa-solid fa-heart-pulse"></i> صحتك تهمنا، واحتياجاتك لحد باب بيتك</p>
+            <p><i class="fa-solid fa-phone"></i> خدمة العملاء: 01000000000</p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <div class="header-brand-area">
+                <a href="../index.html" class="logo" aria-label="صيدلية دكتورة رنا">
+                    <div class="pharmacy-logo-mark">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="60" cy="60" r="55" fill="#E8F5EF"/>
+                            <path d="M79 15 A48 48 0 1 0 79 105" fill="none" stroke="#E52335" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M36 55 H84 L76 72 Q60 84 44 72 Z" fill="#087F5B"/>
+                            <path d="M34 54 H86" fill="none" stroke="#066448" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M60 82 V94 M47 97 H73" fill="none" stroke="#087F5B" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M65 25 C82 24 88 37 78 47 C70 55 56 57 59 66 C62 75 78 77 73 88 C70 96 60 98 55 91" fill="none" stroke="#2879B8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M59 25 Q63 18 72 22 L79 28 Q70 33 61 31 Z" fill="#2879B8"/>
+                            <circle cx="70" cy="25" r="1.7" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+
+                    <div class="logo-text">
+                        <h2>صيدلية</h2>
+                        <span>دكتورة رنا</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="offersSearch"
+                    placeholder="بتدور على إيه؟ ابحث عن عرضك..."
+                    aria-label="ابحث في العروض"
+                    autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="header-actions">
+                <a href="orders.html" class="header-action">
+                    <i class="fa-solid fa-box"></i>
+                    <span>طلباتي</span>
+                </a>
+
+                <a href="cart.html" class="header-action cart-action">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>السلة</span>
+                    <span class="cart-count" aria-label="عدد المنتجات في السلة">0</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation" aria-label="القائمة الرئيسية">
+            <div class="container nav-content">
+
+                <a href="../index.html">
+                    <i class="fa-solid fa-house"></i> الرئيسية
+                </a>
+
+                <a href="products.html">
+                    <i class="fa-solid fa-grip"></i> جميع المنتجات
+                </a>
+
+                <a href="offers.html" class="active" aria-current="page">
+                    <i class="fa-solid fa-tags"></i> العروض
+                </a>
+
+                <a href="../index.html#categories">
+                    <i class="fa-solid fa-cubes"></i> الأقسام
+                </a>
+
+                <a href="../index.html#about">
+                    <i class="fa-solid fa-circle-info"></i> عن الصيدلية
+                </a>
+
+                <a href="../index.html#contact">
+                    <i class="fa-solid fa-envelope"></i> تواصل معنا
+                </a>
+
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- MAIN -->
+    <main class="offers-page">
+
+        <div class="offers-breadcrumb">
+            <a href="../index.html">الرئيسية</a>
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            <span>العروض والخصومات</span>
+        </div>
+
+        <!-- HERO -->
+        <section class="offers-hero">
+
+            <div class="offers-hero-content">
+
+                <span class="offers-hero-label">
+                    <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                    عروض وخصومات مميزة
+                </span>
+
+                <h1>عروض صيدلية دكتورة رنا وصلت! 🎉</h1>
+
+                <p>
+                    استفد من عروضنا وخصوماتنا على مجموعة من المنتجات،
+                    واكتشف المنتجات المتاحة بأسعار مميزة.
+                </p>
+
+            </div>
+
+            <div class="offers-hero-icon" aria-hidden="true">
+                <i class="fa-solid fa-gift"></i>
+            </div>
+
+        </section>
+
+        <!-- OFFERS HEADING -->
+        <section aria-labelledby="offersTitle">
+
+            <div class="offers-heading">
+
+                <div>
+                    <h2 id="offersTitle">أحدث العروض والخصومات</h2>
+                    <p>اختار العرض المناسب وأضفه إلى سلة مشترياتك</p>
+                </div>
+
+                <span class="offers-heading-label">
+                    <i class="fa-solid fa-percent" aria-hidden="true"></i>
+                    أسعار خاصة
+                </span>
+
+            </div>
+
+            <div class="offers-search-hint">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                استخدم مربع البحث بالأعلى للوصول إلى العرض الذي تبحث عنه.
+            </div>
+
+            <div class="products-grid offers-grid" id="offers-grid" aria-live="polite" aria-busy="true">
+
+                <div class="offers-loading">
+                    <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+                    <h3>جاري تحميل العروض</h3>
+                    <p>يرجى الانتظار...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="offers-note">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <div>
+                الأسعار والعروض المعروضة تخضع للتوافر والكميات المتاحة.
+                يرجى مراجعة تفاصيل المنتج قبل إتمام الطلب.
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="../index.html" class="logo">
+                    <div class="pharmacy-logo-mark">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="60" cy="60" r="55" fill="#E8F5EF"/>
+                            <path d="M79 15 A48 48 0 1 0 79 105" fill="none" stroke="#E52335" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M36 55 H84 L76 72 Q60 84 44 72 Z" fill="#087F5B"/>
+                            <path d="M34 54 H86" fill="none" stroke="#066448" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M60 82 V94 M47 97 H73" fill="none" stroke="#087F5B" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M65 25 C82 24 88 37 78 47 C70 55 56 57 59 66 C62 75 78 77 73 88 C70 96 60 98 55 91" fill="none" stroke="#2879B8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M59 25 Q63 18 72 22 L79 28 Q70 33 61 31 Z" fill="#2879B8"/>
+                            <circle cx="70" cy="25" r="1.7" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+
+                    <div class="logo-text">
+                        <h2>صيدلية</h2>
+                        <span>دكتورة رنا</span>
+                    </div>
+                </a>
+
+                <p>تجربة تسوق صحية بسيطة وسهلة، كل احتياجاتك في مكان واحد.</p>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <a href="../index.html">الرئيسية</a>
+                <a href="products.html">المنتجات</a>
+                <a href="offers.html">العروض</a>
+                <a href="../index.html#about">عن الصيدلية</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <a href="orders.html">طلباتي</a>
+                <a href="cart.html">سلة المشتريات</a>
+                <a href="checkout.html">إتمام الطلب</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>تواصل معنا</h3>
+                <p><i class="fa-solid fa-phone"></i> 01000000000</p>
+                <p><i class="fa-solid fa-location-dot"></i> عنوان الصيدلية يضاف لاحقًا</p>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 صيدلية دكتورة رنا — جميع الحقوق محفوظة</p>
+            <span>صحتك أولويتنا <i class="fa-solid fa-heart"></i></span>
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/offers.js"></script>
+
+</body>
+</html>

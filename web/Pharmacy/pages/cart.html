@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+    <meta name="description" content="راجع مشترياتك من صيدلية دكتورة رنا قبل إتمام الطلب.">
+
+    <title>سلة المشتريات | صيدلية دكتورة رنا</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8faf9;
+            color: #18352b;
+        }
+
+        /* HEADER */
+
+        .cart-page-header {
+            background: #fff;
+            padding: 13px 5%;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .cart-page-header .container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-page-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .cart-page-header .pharmacy-logo-mark {
+            width: 53px;
+            height: 53px;
+            min-width: 53px;
+        }
+
+        .cart-page-header .logo-text h2 {
+            font-size: 19px;
+            color: #087f5b;
+            margin: 0;
+        }
+
+        .cart-page-header .logo-text span {
+            color: #718078;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+      .back-store,
+.orders-back-store {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 18px;
+    background: #087f5b;
+    color: #ffffff;
+    border: 1px solid #087f5b;
+    border-radius: 10px;
+    text-decoration: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all .25s ease;
+}
+
+.back-store:hover,
+.orders-back-store:hover {
+    background: #066448;
+    border-color: #066448;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(8, 127, 91, .18);
+}
+
+.back-store i,
+.orders-back-store i {
+    font-size: 12px;
+}
+
+        /* MAIN */
+
+        .cart-page {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .cart-page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .cart-page-heading .section-subtitle {
+            color: #f3a65b;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .cart-page-heading h1 {
+            color: #087f5b;
+            font-size: 31px;
+            font-weight: 800;
+            margin: 7px 0;
+        }
+
+        .cart-page-heading p {
+            color: #718078;
+            font-size: 14px;
+        }
+
+        /* LAYOUT */
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-box {
+            background: #fff;
+            border: 1px solid #edf1ee;
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.04);
+        }
+
+        .cart-box h3 {
+            color: #18352b;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cart-box-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #edf1ee;
+            padding-bottom: 15px;
+            margin-bottom: 12px;
+        }
+
+        .cart-box-heading h3 {
+            margin: 0;
+        }
+
+        .cart-box-heading span {
+            color: #087f5b;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* PRODUCT */
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid #edf1ee;
+        }
+
+        .cart-product:last-child {
+            border-bottom: none;
+        }
+
+        .cart-product-image {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            background: #eff8f3;
+            border-radius: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #087f5b;
+            font-size: 25px;
+        }
+
+        .cart-product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-product-info h4 {
+            color: #18352b;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .cart-product-info span {
+            display: block;
+            color: #89958e;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .cart-product-info strong {
+            color: #087f5b;
+            font-size: 14px;
+        }
+
+        /* UNIT NAME */
+
+        .cart-product-info .cart-unit-name {
+            display: inline-block;
+            width: fit-content;
+            color: #087f5b;
+            background: #eff8f3;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            margin: 4px 0;
+        }
+
+        .cart-product-info .cart-line-total {
+            display: block;
+            color: #18352b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .cart-product-info .cart-old-price {
+            color: #89958e;
+            text-decoration: line-through;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+
+        /* QUANTITY */
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: #f5f8f6;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .cart-quantity button {
+            width: 29px;
+            height: 29px;
+            border: none;
+            background: #fff;
+            color: #087f5b;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .cart-quantity button:hover:not(:disabled) {
+            background: #087f5b;
+            color: #fff;
+        }
+
+        .cart-quantity button:disabled {
+            opacity: .5;
+            cursor: wait;
+        }
+
+        .cart-quantity span {
+            min-width: 18px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .remove-product {
+            border: none;
+            background: #fff1f0;
+            color: #dc5555;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .remove-product:hover {
+            background: #dc5555;
+            color: #fff;
+        }
+
+        /* SUMMARY */
+
+        .cart-summary {
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf1ee;
+            font-size: 14px;
+        }
+
+        .summary-row span {
+            color: #718078;
+        }
+
+        .summary-row strong {
+            color: #18352b;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 20px;
+            margin-top: 5px;
+            color: #087f5b;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .checkout-button {
+            width: 100%;
+            border: none;
+            background: #087f5b;
+            color: #fff;
+            padding: 14px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 23px;
+            transition: .2s;
+        }
+
+        .checkout-button:hover:not(:disabled) {
+            background: #066448;
+            transform: translateY(-2px);
+        }
+
+        .checkout-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .checkout-button i {
+            margin-right: 5px;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 17px;
+            color: #087f5b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .continue-shopping:hover {
+            text-decoration: underline;
+        }
+
+        /* EMPTY CART */
+
+        .empty-cart {
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        .empty-cart i {
+            font-size: 48px;
+            color: #087f5b;
+            margin-bottom: 17px;
+        }
+
+        .empty-cart h3 {
+            color: #18352b;
+            margin-bottom: 9px;
+        }
+
+        .empty-cart p {
+            color: #718078;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            background: #087f5b;
+            color: #fff;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cart-page-header {
+                padding: 11px 15px;
+            }
+
+            .cart-page-header .pharmacy-logo-mark {
+                width: 43px;
+                height: 43px;
+                min-width: 43px;
+            }
+
+            .cart-page-header .logo-text h2 {
+                font-size: 16px;
+            }
+
+            .cart-page-header .logo-text span {
+                font-size: 10px;
+            }
+
+            .header-actions {
+                gap: 7px;
+            }
+
+            .back-store {
+                padding: 8px 9px;
+                font-size: 10px;
+            }
+
+            .cart-page {
+                margin: 30px auto;
+                padding: 0 13px;
+            }
+
+            .cart-page-heading h1 {
+                font-size: 25px;
+            }
+
+            .cart-box {
+                padding: 16px;
+            }
+
+            .cart-product {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .cart-product-image {
+                width: 52px;
+                height: 52px;
+                min-width: 52px;
+                font-size: 21px;
+            }
+
+            .cart-product-info {
+                flex-basis: calc(100% - 65px);
+            }
+
+            .cart-quantity {
+                margin-right: auto;
+            }
+
+            .summary-total {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .cart-page-header .logo-text h2 {
+                font-size: 14px;
+            }
+
+            .back-store {
+                font-size: 9px;
+                padding: 7px;
+            }
+
+            .cart-page-heading h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="cart-page-header">
+        <div class="container">
+
+            <a href="../index.html" class="logo">
+                <div class="pharmacy-logo-mark">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"
+                        role="img" aria-label="شعار صيدلية دكتورة رنا">
+                        <title>شعار صيدلية دكتورة رنا</title>
+                        <circle cx="60" cy="60" r="55" fill="#E8F5EF"/>
+                        <path d="M79 15 A48 48 0 1 0 79 105" fill="none"
+                            stroke="#E52335" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M36 55 H84 L76 72 Q60 84 44 72 Z" fill="#087F5B"/>
+                        <path d="M34 54 H86" fill="none" stroke="#066448"
+                            stroke-width="5" stroke-linecap="round"/>
+                        <path d="M60 82 V94 M47 97 H73" fill="none"
+                            stroke="#087F5B" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M65 25 C82 24 88 37 78 47 C70 55 56 57 59 66
+                            C62 75 78 77 73 88 C70 96 60 98 55 91"
+                            fill="none" stroke="#2879B8" stroke-width="7"
+                            stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M59 25 Q63 18 72 22 L79 28 Q70 33 61 31 Z"
+                            fill="#2879B8"/>
+                        <circle cx="70" cy="25" r="1.7" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+
+                <div class="logo-text">
+                    <h2>صيدلية</h2>
+                    <span>دكتورة رنا</span>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <a href="products.html" class="back-store">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    العودة للمتجر
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN CART -->
+
+    <main class="container cart-page">
+
+        <div class="cart-page-heading">
+            <span class="section-subtitle">مشترياتك</span>
+            <h1>سلة المشتريات</h1>
+            <p>راجع المنتجات والكميات قبل إتمام طلبك.</p>
+        </div>
+
+        <div class="cart-layout">
+
+            <section class="cart-products">
+                <div class="cart-box">
+
+                    <div class="cart-box-heading">
+                        <h3>المنتجات في سلتك</h3>
+                        <span id="cart-items-count">0 وحدة</span>
+                    </div>
+
+                    <div id="cart-items-container" aria-live="polite"></div>
+
+                </div>
+            </section>
+
+            <aside class="cart-summary">
+                <div class="cart-box">
+
+                    <h3>ملخص الطلب</h3>
+
+                    <div class="summary-row">
+                        <span>عدد الوحدات</span>
+                        <strong id="summary-count">0</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>قيمة المنتجات</span>
+                        <strong id="summary-subtotal">0 جنيه</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>التوصيل</span>
+                        <strong>يحدد لاحقًا</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>الإجمالي</span>
+                        <strong id="summary-total">0 جنيه</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="checkout-button"
+                        id="checkout-button"
+                        onclick="goToCheckout()"
+                        disabled>
+                        متابعة إتمام الطلب
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+
+                    <a href="products.html" class="continue-shopping">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        متابعة التسوق
+                    </a>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <div class="pharmacy-logo-mark">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"
+                            role="img" aria-label="شعار صيدلية دكتورة رنا">
+                            <title>شعار صيدلية دكتورة رنا</title>
+                            <circle cx="60" cy="60" r="55" fill="#E8F5EF"/>
+                            <path d="M79 15 A48 48 0 1 0 79 105" fill="none"
+                                stroke="#E52335" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M36 55 H84 L76 72 Q60 84 44 72 Z" fill="#087F5B"/>
+                            <path d="M34 54 H86" fill="none" stroke="#066448"
+                                stroke-width="5" stroke-linecap="round"/>
+                            <path d="M60 82 V94 M47 97 H73" fill="none"
+                                stroke="#087F5B" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M65 25 C82 24 88 37 78 47 C70 55 56 57 59 66
+                                C62 75 78 77 73 88 C70 96 60 98 55 91"
+                                fill="none" stroke="#2879B8" stroke-width="7"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M59 25 Q63 18 72 22 L79 28 Q70 33 61 31 Z"
+                                fill="#2879B8"/>
+                            <circle cx="70" cy="25" r="1.7" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+
+                    <div class="logo-text">
+                        <h2>صيدلية</h2>
+                        <span>دكتورة رنا</span>
+                    </div>
+                </a>
+
+                <p>
+                    تجربة تسوق صحية بسيطة وسهلة،
+                    كل احتياجاتك في مكان واحد.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <a href="../index.html">الرئيسية</a>
+                <a href="products.html">تصفح المنتجات</a>
+                <a href="offers.html">العروض</a>
+                <a href="../index.html#about">عن الصيدلية</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <a href="#">الأسئلة الشائعة</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">الشروط والأحكام</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>تواصل معنا</h3>
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    01000000000
+                </p>
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    عنوان الصيدلية يضاف لاحقًا
+                </p>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 صيدلية دكتورة رنا — جميع الحقوق محفوظة</p>
+            <span>
+                صحتك أولويتنا
+                <i class="fa-solid fa-heart"></i>
+            </span>
+        </div>
+    </footer>
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SUPABASE INITIALIZATION -->
+
+    <script src="../js/supabase.js"></script>
+
+    <!-- CART JAVASCRIPT -->
+
+    <script src="../js/cart.js"></script>
+
+    <!-- CART PAGE JAVASCRIPT -->
+
+    <script>
+
+        // =====================================
+        // 1. FORMAT PRICE
+        // =====================================
+
+        function formatPrice(price) {
+
+            const value = Number(price) || 0;
+
+            return value.toLocaleString("en-US") + " جنيه";
+        }
+
+        // =====================================
+        // 2. ESCAPE HTML
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, character => {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[character];
+            });
+        }
+
+        // =====================================
+        // 3. NORMALIZE PRODUCT ICON
+        // =====================================
+
+        function getProductIcon(icon) {
+
+            const classes = String(icon || "")
+                .split(/\s+/)
+                .filter(className => /^fa-[a-z0-9-]+$/.test(className));
+
+            const iconName = classes.find(className =>
+                !["fa-solid", "fa-regular", "fa-brands"].includes(className)
+            );
+
+            return iconName || "fa-pills";
+        }
+
+        // =====================================
+        // 4. RENDER CART
+        // =====================================
+
+        function renderCartPage() {
+
+            const cart = getCart();
+
+            const container = document.getElementById("cart-items-container");
+
+            const checkoutButton = document.getElementById("checkout-button");
+
+            const countElement = document.getElementById("cart-items-count");
+
+            const summaryCount = document.getElementById("summary-count");
+
+            const subtotalElement = document.getElementById("summary-subtotal");
+
+            const totalElement = document.getElementById("summary-total");
+
+            if (!Array.isArray(cart)) {
+
+                container.textContent = "تعذر تحميل السلة.";
+
+                checkoutButton.disabled = true;
+
+                return;
+            }
+
+            // Calculate total quantity
+
+            const count = cart.reduce((total, item) => {
+
+                return total + (Number(item.quantity) || 0);
+
+            }, 0);
+
+            // Calculate total price
+
+            const total = getCartTotal();
+
+            countElement.textContent = count + " وحدة";
+
+            summaryCount.textContent = count;
+
+            subtotalElement.textContent = formatPrice(total);
+
+            totalElement.textContent = formatPrice(total);
+
+            // Empty cart
+
+            if (cart.length === 0) {
+
+                container.innerHTML = `
+                    <div class="empty-cart">
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        <h3>سلتك فارغة حاليًا</h3>
+
+                        <p>
+                            ابدأ التسوق وأضف المنتجات التي تحتاجها.
+                        </p>
+
+                        <a href="products.html">
+                            تصفح المنتجات
+                        </a>
+
+                    </div>
+                `;
+
+                checkoutButton.disabled = true;
+
+                return;
+            }
+
+            checkoutButton.disabled = false;
+
+            // Render products and units separately
+
+            container.innerHTML = cart.map(item => {
+
+                const id = escapeHTML(item.id);
+
+                const unitId = escapeHTML(item.unit_id);
+
+                const name = escapeHTML(item.name);
+
+                const unitName = escapeHTML(item.unit_name);
+
+                const category = escapeHTML(
+                    item.category || "منتجات الصيدلية"
+                );
+
+                const icon = getProductIcon(item.icon);
+
+                const price = Number(item.price) || 0;
+
+                const quantity = Number(item.quantity) || 1;
+
+                const lineTotal = price * quantity;
+
+                const oldPrice = Number(item.old_price);
+
+                const hasDiscount =
+                    Number.isFinite(oldPrice) &&
+                    oldPrice > price;
+
+                return `
+                    <div class="cart-product">
+
+                        <div class="cart-product-image">
+
+                            <i
+                                class="fa-solid ${icon}"
+                                aria-hidden="true">
+                            </i>
+
+                        </div>
+
+                        <div class="cart-product-info">
+
+                            <h4>${name}</h4>
+
+                            <span>${category}</span>
+
+                            <span class="cart-unit-name">
+                                ${unitName}
+                            </span>
+
+                            <strong>
+                                ${formatPrice(price)}
+
+                                ${
+                                    hasDiscount
+                                        ? `<span class="cart-old-price">
+                                            ${formatPrice(oldPrice)}
+                                           </span>`
+                                        : ""
+                                }
+                            </strong>
+
+                            <span class="cart-line-total">
+                                إجمالي هذه الكمية:
+                                ${formatPrice(lineTotal)}
+                            </span>
+
+                        </div>
+
+                        <div class="cart-quantity">
+
+                            <button
+                                type="button"
+                                data-action="increase"
+                                data-id="${id}"
+                                data-unit-id="${unitId}"
+                                aria-label="زيادة كمية ${name} ${unitName}">
+                                +
+                            </button>
+
+                            <span>${quantity}</span>
+
+                            <button
+                                type="button"
+                                data-action="decrease"
+                                data-id="${id}"
+                                data-unit-id="${unitId}"
+                                aria-label="تقليل كمية ${name} ${unitName}">
+                                −
+                            </button>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="remove-product"
+                            data-action="remove"
+                            data-id="${id}"
+                            data-unit-id="${unitId}"
+                            aria-label="حذف ${name} ${unitName}">
+
+                            <i
+                                class="fa-solid fa-trash"
+                                aria-hidden="true">
+                            </i>
+
+                        </button>
+
+                    </div>
+                `;
+
+            }).join("");
+        }
+
+        // =====================================
+        // 5. MAKE RENDER AVAILABLE TO cart.js
+        // =====================================
+
+        window.renderCartPage = renderCartPage;
+
+        // =====================================
+        // 6. CART BUTTON ACTIONS
+        // =====================================
+
+        document
+            .getElementById("cart-items-container")
+            .addEventListener("click", async event => {
+
+                const button = event.target.closest(
+                    "button[data-action]"
+                );
+
+                if (!button) return;
+
+                const id = button.dataset.id;
+
+                const unitId = button.dataset.unitId;
+
+                const action = button.dataset.action;
+
+                // Prevent repeated clicks
+
+                if (button.disabled) return;
+
+                if (action === "increase") {
+
+                    button.disabled = true;
+
+                    try {
+
+                        await updateCartQuantity(
+                            id,
+                            1,
+                            unitId
+                        );
+
+                    } finally {
+
+                        button.disabled = false;
+                    }
+
+                } else if (action === "decrease") {
+
+                    await updateCartQuantity(
+                        id,
+                        -1,
+                        unitId
+                    );
+
+                } else if (action === "remove") {
+
+                    removeFromCart(
+                        id,
+                        unitId
+                    );
+
+                }
+
+            });
+
+        // =====================================
+        // 7. GO TO CHECKOUT
+        // =====================================
+
+        function goToCheckout() {
+
+            if (getCart().length === 0) {
+                return;
+            }
+
+            window.location.href = "checkout.html";
+        }
+
+        window.goToCheckout = goToCheckout;
+
+        // =====================================
+        // 8. INITIALIZE PAGE
+        // =====================================
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            renderCartPage();
+
+            updateCartCount();
+
+        });
+
+    </script>
+
+</body>
+</html>
