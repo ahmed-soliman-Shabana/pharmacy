@@ -119,18 +119,16 @@ async function loadStoreSettings() {
         throw new Error("تعذر الاتصال بقاعدة البيانات.");
     }
 
-   
-const { data, error } = await client
-    .from("public_store_settings")
-    .select("*")
-    .eq("id", 1)
-    .maybeSingle();
+    const { data, error } = await client
+        .from("public_store_settings")
+        .select("*")
+        .eq("id", 1)
+        .maybeSingle();
 
-if (error) {
-    console.error("Store Settings Error:", error);
-    throw new Error("تعذر تحميل إعدادات الدفع.");
-}
-
+    if (error) {
+        console.error("Store Settings Error:", error);
+        throw new Error("تعذر تحميل إعدادات الدفع.");
+    }
 
     if (!data) {
         throw new Error("إعدادات المتجر غير موجودة.");
